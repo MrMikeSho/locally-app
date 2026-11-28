@@ -462,6 +462,15 @@
     body.lo-hero #hbar { display: flex; }
     body.lo-hero #tabbar { display: none !important; }
 
+    .xfeat { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .xfeat label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #cfd8e1; border: 1.5px solid var(--line); border-radius: 13px; padding: 10px; cursor: pointer; line-height: 1.25; }
+    .xfeat input { width: 18px; height: 18px; flex: 0 0 18px; accent-color: var(--accent); }
+    .xprev { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .xprev div { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; }
+    .xprev img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .xprev button { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(0,0,0,.72); color: #fff; font-size: 12px; line-height: 1; cursor: pointer; }
+    .xhint { display: block; font-size: 12px; color: #8b97a3; margin-top: 6px; }
+
     /* ---------- Search page ---------- */
     .sp-top { display: flex; align-items: center; gap: 14px; padding: calc(env(safe-area-inset-top) + 14px) 18px 10px; }
     .sp-top .search { height: 58px; }
@@ -659,6 +668,8 @@
     <div class="items" id="list"></div>
   </section>
 
+  <datalist id="dl-areas"><option value="Avenues"><option value="Bordervale"><option value="Chikanga"><option value="Dangamvura"><option value="Darlington"><option value="Fairbridge Park"><option value="Fern Valley"><option value="Florida"><option value="Greenside"><option value="Hobhouse"><option value="Morningside"><option value="Murambi"><option value="Palmerston"><option value="Sakubva"><option value="Tigers Kloof"><option value="Utopia"><option value="Weirmouth"><option value="Westlea"><option value="Yeovil"></datalist>
+
   <!-- ===== LIST YOUR PROPERTY ===== -->
   <section class="view page hidden" id="view-list">
     <h1 class="page-title">List Your Property</h1>
@@ -669,22 +680,27 @@
       <div class="fgroup"><label class="lbl">Phone number</label>
         <div class="frow pc"><div><input type="tel" name="area_code" /><span class="sublbl">Area Code</span></div><div><input type="tel" name="phone" /><span class="sublbl">Phone Number</span></div></div></div>
       <div class="fgroup"><label class="lbl">Property title</label><input type="text" name="property_title" /></div>
-      <div class="fgroup"><label class="lbl">Neighborhood / Area</label><input type="text" name="neighborhood" /></div>
+      <div class="fgroup"><label class="lbl">Property type</label><select name="property_type" id="l-type"><option>House</option><option>Cottage</option><option>Flat</option><option>Room</option><option>Townhouse</option><option>Commercial</option></select></div>
+      <div class="fgroup"><label class="lbl">Neighborhood / Area</label><input type="text" name="neighborhood" list="dl-areas" /></div>
       <div class="fgroup"><label class="lbl">Property Address<span class="req">*</span></label>
         <input type="text" name="address" required /><span class="sublbl">Street Address</span>
         <input type="text" name="address2" style="margin-top:18px" /><span class="sublbl">Street Address Line 2</span>
         <div class="frow" style="margin-top:18px"><div><input type="text" name="city" /><span class="sublbl">City</span></div><div><input type="text" name="state" /><span class="sublbl">State / Province</span></div><div><input type="text" name="postal" /><span class="sublbl">Postal / Zip Code</span></div></div></div>
       <div class="fgroup"><label class="lbl">Monthly rent (USD)</label><input type="number" inputmode="decimal" name="monthly_rent" placeholder="e.g., 23" /></div>
-      <div class="fgroup"><label class="lbl">Bedrooms</label><input type="number" inputmode="numeric" name="bedrooms" placeholder="e.g., 23" /></div>
+      <div class="fgroup"><label class="lbl">Deposit (USD)</label><input type="number" inputmode="decimal" name="deposit" placeholder="optional" /></div>
+      <div class="fgroup"><label class="lbl">Bedrooms</label><input type="number" inputmode="numeric" name="bedrooms" id="l-beds" placeholder="e.g., 23" /></div>
       <div class="fgroup"><label class="lbl">Bathrooms</label><input type="number" inputmode="decimal" step="0.5" name="bathrooms" placeholder="e.g., 23" /></div>
       <div class="fgroup"><label class="lbl">Availability date</label>
         <div class="frow date"><div><input type="number" inputmode="numeric" id="d-m" /><span class="sublbl">Month</span></div><div><input type="number" inputmode="numeric" id="d-d" /><span class="sublbl">Day</span></div><div><input type="number" inputmode="numeric" id="d-y" /><span class="sublbl">Year</span></div>
           <div style="flex:0 0 38px"><button type="button" class="calbtn" id="cal"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg></button><input type="date" id="d-pick" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px" /></div></div></div>
+      <div class="fgroup hidden" id="l-small"><label class="lbl">Included in the rent</label><div class="xfeat"><label><input type="checkbox" name="feat" value="En-suite" />En-suite</label><label><input type="checkbox" name="feat" value="WiFi included in rent" />WiFi included in rent</label><label><input type="checkbox" name="feat" value="Water included in rent" />Water included in rent</label><label><input type="checkbox" name="feat" value="ZESA (electricity) included in rent" />ZESA (electricity) included in rent</label></div></div>
+      <div class="fgroup"><label class="lbl">Features</label><div class="xfeat"><label><input type="checkbox" name="feat" value="Borehole" />Borehole</label><label><input type="checkbox" name="feat" value="Solar / backup power" />Solar / backup power</label><label><input type="checkbox" name="feat" value="Prepaid electricity meter" />Prepaid electricity meter</label><label><input type="checkbox" name="feat" value="Fenced / walled" />Fenced / walled</label><label><input type="checkbox" name="feat" value="Garage / parking" />Garage / parking</label><label><input type="checkbox" name="feat" value="Furnished" />Furnished</label><label><input type="checkbox" name="feat" value="Tiled floors" />Tiled floors</label><label><input type="checkbox" name="feat" value="Security / alarm" />Security / alarm</label><label><input type="checkbox" name="feat" value="Own entrance" />Own entrance</label><label><input type="checkbox" name="feat" value="Pets allowed" />Pets allowed</label></div></div>
       <div class="fgroup"><label class="lbl">Property description</label><textarea name="description"></textarea></div>
       <div class="fgroup"><label class="lbl">Property image</label>
         <label class="upload"><input type="file" name="image" accept="image/*" id="img-file" multiple />
           <svg width="64" height="64" viewBox="0 0 24 24" style="margin:0 auto" fill="none"><path d="M7 18a4 4 0 01-.5-7.97A5.5 5.5 0 0117 8.5 4.5 4.5 0 0117.5 18z" fill="#4a9bb8"/><path d="M12 15V9m0 0l-3 3m3-3l3 3" stroke="#0b1a24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="big">Browse Files</div><div class="small" id="img-name">Choose photos (up to 6)</div></label></div>
+          <div class="big">Browse Files</div><div class="small" id="img-name">Choose photos (up to 8)</div></label>
+        <div class="xprev" id="img-prev"></div><span class="xhint">The first photo is the cover.</span></div>
       <div class="fgroup"><label class="chk"><input type="checkbox" name="agree" required /><span>By submitting this property to Locally, I agree to pay a standard broker commission upon successful tenant placement introduced via the platform.</span></label></div>
       <button class="submit" type="submit">Submit</button>
     </form>
@@ -721,10 +737,10 @@
       <div class="fgroup"><label class="lbl">Email Address</label><input type="email" name="email" placeholder="name@example.com" required /></div>
       <div class="fgroup"><label class="lbl">Phone Number</label>
         <div class="frow pc"><div><input type="tel" name="area_code" /><span class="sublbl">Area Code</span></div><div><input type="tel" name="phone" /><span class="sublbl">Phone Number</span></div></div></div>
-      <div class="fgroup"><label class="lbl">Preferred Neighborhood</label><input type="text" name="neighborhood" /></div>
+      <div class="fgroup"><label class="lbl">Preferred Neighborhood</label><input type="text" name="neighborhood" list="dl-areas" /></div>
       <div class="fgroup"><label class="lbl">Monthly Budget (USD)</label><input type="number" inputmode="decimal" name="budget" placeholder="e.g., 23" /></div>
       <div class="fgroup"><label class="lbl">Bedrooms Needed</label><input type="number" inputmode="numeric" name="bedrooms" placeholder="e.g., 23" /></div>
-      <div class="fgroup"><label class="lbl">Move-in Timeline</label><input type="text" name="timeline" /></div>
+      <div class="fgroup"><label class="lbl">Move-in Timeline</label><select name="timeline"><option>As soon as possible</option><option>This month</option><option>Next month</option><option>In 2–3 months</option></select></div>
       <div class="fgroup"><label class="lbl">Property Type</label>
         <select name="property_tier"><option value="cottage_1_4">1–4 Rooms Cottage — $5</option><option value="house_2_3">2–3 Bed House — $7</option><option value="house_4_7">4–7 Bed House — $10</option></select></div>
       <div class="fgroup"><label class="lbl">Notes</label><textarea name="notes"></textarea></div>
@@ -811,7 +827,7 @@
     <a href="#/find" data-t="find"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Find a Rental</a>
   </nav>
 
-  <nav id="hbar"><a href="#/login" id="hb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Search Properties</a><a href="#/list" id="hb-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>List Your Property</a></nav>
+  <nav id="hbar"><a href="#/find" id="hb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Search Properties</a><a href="#/list" id="hb-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>List Your Property</a></nav>
 
   <nav id="xbar" class="hidden"><button type="button" data-q="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>List Your Property</button><button type="button" data-q="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Find Your Rental</button><button type="button" data-q="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.500-8-11a4.500 4.500 0 018-2.800A4.500 4.500 0 0120 10c0 5.500-8 11-8 11z"/></svg>Saved</button></nav>
 
@@ -1235,7 +1251,7 @@
       if (v === 'home' && xmap) setTimeout(fitMap, 60);
       if (v === 'pay') renderPay();
       if (v === 'home') renderRecent();
-      if (v === 'find') setFindMode(arg ? 'view' : (findMode || 'search'), arg);
+      if (v === 'find') { setFindMode(arg ? 'view' : (findMode || 'search'), arg); if (session) applyHeroPrefill(); }
       if (v === 'login') setLoginMode('login');
     }
 
@@ -1457,7 +1473,15 @@
     function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3500); }
     const num = (v) => (v === '' || v == null ? null : Number(v));
 
-    $('img-file').onchange = (e) => { const n = Math.min(e.target.files.length, 6); $('img-name').textContent = n > 1 ? n + ' photos selected' : (n === 1 ? e.target.files[0].name : 'Choose photos (up to 6)'); };
+    let pics = [];
+    function renderPics() {
+      $('img-prev').innerHTML = pics.map((f, i) => `<div><img src="${URL.createObjectURL(f)}" alt=""><button type="button" data-i="${i}" aria-label="Remove photo">✕</button></div>`).join('');
+      $('img-name').textContent = pics.length ? pics.length + ' photo' + (pics.length > 1 ? 's' : '') + ' selected (tap Browse to add more)' : 'Choose photos (up to 8)';
+    }
+    $('img-file').onchange = (e) => { pics = pics.concat(Array.from(e.target.files)).slice(0, 8); e.target.value = ''; renderPics(); };
+    $('img-prev').onclick = (e) => { const b = e.target.closest('button'); if (b) { pics.splice(Number(b.dataset.i), 1); renderPics(); } };
+    const syncSmall = () => { const t = $('l-type').value, b = $('l-beds').value; $('l-small').classList.toggle('hidden', !(['Room', 'Cottage'].includes(t) && (b === '' || Number(b) <= 2))); };
+    $('l-type').onchange = syncSmall; $('l-beds').oninput = syncSmall; syncSmall();
     $('cal').onclick = () => { const p = $('d-pick'); p.style.pointerEvents = 'auto'; try { p.showPicker(); } catch (e) { p.focus(); p.click(); } };
     $('d-pick').onchange = (e) => { const [y, m, d] = e.target.value.split('-'); if (y) { $('d-y').value = y; $('d-m').value = Number(m); $('d-d').value = Number(d); } };
 
@@ -1469,7 +1493,7 @@
       btn.disabled = true; setNotice('n-list', '');
       try {
         let image_url = null; const images = [];
-        const files = Array.from($('img-file').files).slice(0, 6);
+        const files = pics.slice(0, 8);
         for (const file of files) {
           const path = `${session.user.id}/${Date.now()}-${images.length}-${file.name.replace(/[^a-z0-9._-]/gi, '_')}`;
           const up = await sb.storage.from('property-images').upload(path, file);
@@ -1480,15 +1504,18 @@
         const m = $('d-m').value, d = $('d-d').value, y = $('d-y').value;
         const available_date = (m && d && y) ? `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}` : null;
         const pt = coordsFor(f.neighborhood, f.city, f.address2);
+        const feats = Array.from(form.querySelectorAll('input[name=feat]:checked')).map(x => x.value);
+        const extra = ['Type: ' + (f.property_type || 'House')].concat(f.deposit ? ['Deposit: $' + f.deposit] : [], feats.length ? ['Features: ' + feats.join(', ')] : []).join('\n');
+        const descFull = ((f.description || '').trim() ? f.description.trim() + '\n\n' : '') + extra;
         const { error } = await sb.from('landlord_submissions').insert({
           user_id: session.user.id, first_name: f.first_name, last_name: f.last_name, email: f.email, area_code: f.area_code, phone: f.phone,
           property_title: f.property_title, neighborhood: f.neighborhood, address: f.address, address2: f.address2, city: f.city, state: f.state, postal: f.postal,
-          monthly_rent: num(f.monthly_rent), bedrooms: num(f.bedrooms), bathrooms: num(f.bathrooms), available_date, description: f.description, image_url, images,
+          monthly_rent: num(f.monthly_rent), bedrooms: num(f.bedrooms), bathrooms: num(f.bathrooms), available_date, description: descFull, image_url, images,
           latitude: pt ? pt.lat : null, longitude: pt ? pt.lng : null,
           agreed_terms: true, agreed_at: new Date().toISOString()
         });
         if (error) throw error;
-        form.reset(); $('img-name').textContent = 'Choose photos (up to 6)';
+        form.reset(); pics = []; renderPics(); syncSmall();
         setNotice('n-list', 'Thank you! Your property has been submitted. A broker will be in touch.', true);
         window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
       } catch (err) { setNotice('n-list', 'Could not submit: ' + (err.message || err), false); }
@@ -1520,6 +1547,16 @@
     }
     document.querySelectorAll('#find-seg button').forEach(b => b.onclick = () => setFindMode(b.dataset.m, $('v-listing').value));
     $('v-listing').onchange = showPicked;
+    $('hb-search').addEventListener('click', () => { try { localStorage.setItem('locally_hero', JSON.stringify({ type: $('hs-type').value, loc: $('hs-loc').value, price: $('hs-price').value })); } catch (e) {} });
+    function applyHeroPrefill() {
+      let h = null; try { h = JSON.parse(localStorage.getItem('locally_hero') || 'null'); localStorage.removeItem('locally_hero'); } catch (e) {}
+      if (!h) return;
+      const f = $('form-find');
+      if (h.loc) f.elements.neighborhood.value = h.loc;
+      if (h.price) f.elements.budget.value = h.price.split('-')[1] || '';
+      const tier = { house: 'house_2_3', cottage: 'cottage_1_4', flat: 'cottage_1_4', studio: 'cottage_1_4' }[h.type];
+      if (tier) f.elements.property_tier.value = tier;
+    }
 
     $('form-view').onsubmit = async (e) => {
       e.preventDefault();
