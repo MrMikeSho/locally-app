@@ -457,7 +457,9 @@
     .xgl select option { color: #111; font-style: normal; font-family: 'DM Sans', sans-serif; font-size: 16px; }
     #hs-go { margin-top: 16px; width: 100%; padding: 17px 10px; border-radius: 999px; border: 1px solid rgba(120,170,235,.55); background: linear-gradient(180deg, #1c4f8f, #0f3566); color: #fff; font-family: inherit; font-weight: 600; font-size: 15px; letter-spacing: .14em; box-shadow: 0 8px 22px rgba(10,50,110,.55), inset 0 1px 0 rgba(255,255,255,.18); }
 
-    #hbar { display: none; }
+    body:not(.lo-hero) #hbar, body:not(.x4) #sbar { display: none !important; }
+    body.x4 #sbar { display: flex; bottom: calc(22px + env(safe-area-inset-bottom)); }
+    #tabbar { display: none !important; }
     body.lo-hero #hbar { bottom: calc(40px + env(safe-area-inset-bottom)); }
     body.lo-hero #hbar { display: flex; }
     body.lo-hero #tabbar { display: none !important; }
@@ -586,18 +588,18 @@
 
     /* ---------- Tab bar ---------- */
     /* Floating, rounded pill navigation */
-    #tabbar, #hbar { position: fixed; left: 16px; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 6px; padding: 6px; background: rgba(36,37,38,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid #3a3b3c; border-radius: 999px; box-shadow: 0 8px 26px rgba(0,0,0,.55); }
-    #tabbar a, #hbar a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 6px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: #b0b3b8; white-space: nowrap; transition: background .2s, color .2s; }
-    #tabbar a svg, #hbar a svg { width: 24px; height: 24px; margin: 0; flex: 0 0 24px; }
-    #tabbar a.on, #hbar a.on { background: #3a3b3c; color: #fff; }
-    #tabbar a.on svg, #hbar a.on svg { color: var(--accent); }
+    #tabbar, #hbar, #sbar { position: fixed; left: 16px; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 6px; padding: 6px; background: rgba(36,37,38,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid #3a3b3c; border-radius: 999px; box-shadow: 0 8px 26px rgba(0,0,0,.55); }
+    #tabbar a, #hbar a, #sbar a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 6px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: #b0b3b8; white-space: nowrap; transition: background .2s, color .2s; }
+    #tabbar a svg, #hbar a svg, #sbar a svg { width: 24px; height: 24px; margin: 0; flex: 0 0 24px; }
+    #tabbar a.on, #hbar a.on, #sbar a.on { background: #3a3b3c; color: #fff; }
+    #tabbar a.on svg, #hbar a.on svg, #sbar a.on svg { color: var(--accent); }
 
     /* ---------- Logged-out bar: same glowing pill as the signed-in design ---------- */
-    #tabbar, #hbar { left: 50%; right: auto; width: calc(100% - 72px); max-width: 340px; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); gap: 0; padding: 4px; border-radius: 999px; border: 1.5px solid rgba(59,212,255,.7); background: rgba(8,20,34,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 0 22px rgba(59,212,255,.5), inset 0 0 14px rgba(59,212,255,.12), 0 10px 26px rgba(0,0,0,.5); }
-    #tabbar a, #hbar a { flex-direction: row; justify-content: center; gap: 6px; padding: 8px 4px; font-size: 11.5px; font-weight: 700; line-height: 1.15; color: #cfeaff; text-shadow: 0 0 9px rgba(59,212,255,.75); position: relative; }
-    #tabbar a svg, #hbar a svg { width: 18px; height: 18px; flex: 0 0 18px; color: #3bd4ff; filter: drop-shadow(0 0 6px rgba(59,212,255,.95)); }
-    #tabbar a + a::before, #hbar a + a::before { content: ''; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px; background: linear-gradient(180deg, transparent, rgba(59,212,255,.7), transparent); box-shadow: 0 0 6px rgba(59,212,255,.7); }
-    #tabbar a.on, #hbar a.on { background: rgba(59,212,255,.2); box-shadow: 0 0 16px rgba(59,212,255,.6), inset 0 0 12px rgba(59,212,255,.3); color: #fff; }
+    #tabbar, #hbar, #sbar { left: 50%; right: auto; width: calc(100% - 72px); max-width: 340px; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); gap: 0; padding: 4px; border-radius: 999px; border: 1.5px solid rgba(59,212,255,.7); background: rgba(8,20,34,.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 0 22px rgba(59,212,255,.5), inset 0 0 14px rgba(59,212,255,.12), 0 10px 26px rgba(0,0,0,.5); }
+    #tabbar a, #hbar a, #sbar a { flex-direction: row; justify-content: center; gap: 6px; padding: 8px 4px; font-size: 11.5px; font-weight: 700; line-height: 1.15; color: #cfeaff; text-shadow: 0 0 9px rgba(59,212,255,.75); position: relative; }
+    #tabbar a svg, #hbar a svg, #sbar a svg { width: 18px; height: 18px; flex: 0 0 18px; color: #3bd4ff; filter: drop-shadow(0 0 6px rgba(59,212,255,.95)); }
+    #tabbar a + a::before, #hbar a + a::before, #sbar a + a::before { content: ''; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px; background: linear-gradient(180deg, transparent, rgba(59,212,255,.7), transparent); box-shadow: 0 0 6px rgba(59,212,255,.7); }
+    #tabbar a.on, #hbar a.on, #sbar a.on { background: rgba(59,212,255,.2); box-shadow: 0 0 16px rgba(59,212,255,.6), inset 0 0 12px rgba(59,212,255,.3); color: #fff; }
 
     .toast { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 200; background: #12202c; border: 1px solid var(--line); padding: 14px 22px; border-radius: 16px; max-width: 86%; text-align: center; }
   </style>
@@ -873,6 +875,7 @@
     <a href="#/find" data-t="find"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Find a Rental</a>
   </nav>
 
+  <nav id="sbar"><a href="#/list" id="sb-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>Add a Listing</a><a href="#/home" id="sb-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Our Listings</a></nav>
   <nav id="hbar"><a href="#/find" id="hb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Search Properties</a><a href="#/list" id="hb-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>List Your Property</a></nav>
 
   <nav id="xbar" class="hidden"><button type="button" data-q="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>List Your Property</button><button type="button" data-q="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Find Your Rental</button><button type="button" data-q="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.500-8-11a4.500 4.500 0 018-2.800A4.500 4.500 0 0120 10c0 5.500-8 11-8 11z"/></svg>Saved</button></nav>
@@ -1281,7 +1284,7 @@
       document.body.classList.toggle('x4', !!session && v === 'home'); document.body.classList.toggle('lo-hero', !session && v === 'home'); $('q').placeholder = session ? 'Search suburb, street...' : 'Search';
       document.body.classList.toggle('xbrk', v === 'broker' && isAdmin);
       $('xbar').classList.add('hidden');
-      if (session && v === 'home') document.body.style.paddingBottom = '28px';
+      if (session && v === 'home') document.body.style.paddingBottom = '90px';
       if (v === 'home' && $('list').dataset.mode && $('list').dataset.mode !== (session ? 'n' : 'o')) renderList();
 
       let active = tabFor(v);
@@ -1372,6 +1375,7 @@
     }
     function closeMenu() { $('menu').classList.add('hidden'); }
     $('ll-wa').href = WA_LINK; $('ab-wa').href = WA_LINK; $('ab-tel').href = 'tel:' + TEL_NUM;
+    $('sb-list').onclick = (e) => { e.preventDefault(); $('rentals').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     $('h-menu').onclick = openMenu;
     $('h-me').onclick = openMenu;
     $('h-bell').onclick = () => toast('No new notifications');
