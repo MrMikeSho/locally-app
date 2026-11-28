@@ -447,6 +447,9 @@
     body.lo-hero .hero, body.lo-hero .intro, body.lo-hero .sub, body.lo-hero .navcards { display: none; }
     body.lo-hero #h-search, body.lo-hero #h-bell { display: none; }
     body.lo-hero #xhero ~ *:not(.xlo) { display: none !important; }
+    .xsel3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .xsel3 select { font-size: 12.5px; padding: 0 6px; }
+    #xcount { padding: 0 20px 8px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #8b97a3; }
     .xlo { display: none; }
     body.lo-hero .xlo { display: block; padding-bottom: 120px; background: #05090d; }
     .xlo .xstep { display: flex; gap: 14px; padding: 22px 0; border-top: 1px solid var(--line); }
@@ -677,7 +680,9 @@
 <div class="xsavedrow"><button type="button" id="x-saved" class="xsavedchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.500-8-11a4.500 4.500 0 018-2.800A4.500 4.500 0 0120 10c0 5.500-8 11-8 11z"/></svg><span>Saved</span><b id="x-saved-n"></b></button></div></div>
     <div class="filter-panel hidden" id="filter-panel">
       <div id="xchips"></div>
-      <label>Max price per month</label>
+      <label>Type · Location · Bedrooms</label>
+      <div class="xsel3"><select id="fp-type" aria-label="Type"><option value="">All Types</option><option value="house">House</option><option value="cottage">Cottage</option><option value="flat">Flat</option><option value="studio">Room / Studio</option></select><select id="fp-loc" aria-label="Location"><option value="">All Areas</option></select><select id="fp-beds" aria-label="Bedrooms"><option value="">Any Beds</option><option value="1">1 Bed</option><option value="2">2 Beds</option><option value="3">3 Beds</option><option value="4">4+ Beds</option></select></div>
+      <label style="margin-top:16px">Max price per month</label>
       <div class="row"><span>$0</span><span id="price-label">$5,000</span></div>
       <input type="range" id="price" min="300" max="5000" step="50" value="5000" />
       <label style="margin-top:16px">Status</label>
@@ -695,6 +700,7 @@
     <div id="xmap-wrap" class="hidden"><button type="button" id="xmap-x">✕ Close map</button><div id="xmap"></div></div>
     <div id="xpager" style="display:none"><i></i></div>
     <div class="xsec"><h2 id="xrent">Browse Listings</h2></div>
+    <div id="xcount"></div>
     <div class="items" id="list"></div>
   </section>
 
@@ -889,8 +895,7 @@
     <a href="#/find" data-t="find"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Find a Rental</a>
   </nav>
 
-  <nav id="sbar"><a href="#/list" id="sb-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>Add a Listing</a><a href="#/home" id="sb-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Our Listings</a></nav>
-  <nav id="hbar"><a href="#/find" id="hb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Search Properties</a><a href="#/list" id="hb-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>List Your Property</a></nav>
+    <nav id="hbar"><a href="#/find" id="hb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Search Rental</a><a href="#/list" id="hb-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>List Your Property</a></nav>
 
   <nav id="xbar" class="hidden"><button type="button" data-q="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>List Your Property</button><button type="button" data-q="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Find Your Rental</button><button type="button" data-q="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.500-8-11a4.500 4.500 0 018-2.800A4.500 4.500 0 0120 10c0 5.500-8 11-8 11z"/></svg>Saved</button></nav>
 
@@ -1067,7 +1072,7 @@
     const readSaved = () => { try { return JSON.parse(localStorage.getItem(SAVED_KEY) || '[]').map(String); } catch (e) { return []; } };
     let savedIds = readSaved();
     const toggleSaved = (id) => { setTimeout(() => window.syncSaved && syncSaved(), 0); id = String(id); savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id]; try { localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds)); } catch (e) {} };
-    const FEATURES = ['Solar Backup', 'Borehole Water'];
+    const FEATURES = ['Solar Backup', 'Borehole Water', 'En-suite', 'WiFi included in rent', 'Water included in rent', 'ZESA (electricity) included in rent'];
     const hasFeat = (l, f) => Array.isArray(l.features) && l.features.includes(f);
     const hasNum = (v) => v != null && v !== '' && !isNaN(Number(v));
     function factBits(l) {
@@ -1082,7 +1087,7 @@
       return bits.length ? `<div class="facts">${bits.join(' • ')}</div>` : '';
     }
     const xf = new Set();
-    const passX = (l) => (!xf.has('Solar Backup') || hasFeat(l, 'Solar Backup')) && (!xf.has('Borehole Water') || hasFeat(l, 'Borehole Water'))
+    const passX = (l) => FEATURES.every(f => !xf.has(f) || hasFeat(l, f))
       && (!xf.has('u500') || Number(l.price) < 500) && (!xf.has('beds24') || (hasNum(l.bedrooms) && Number(l.bedrooms) >= 2 && Number(l.bedrooms) <= 4))
       && (!xf.has('saved') || savedIds.includes(String(l.id)));
 
@@ -1171,11 +1176,12 @@
 
 
     // ---- Welcome hero search (logged-out Home) ----
-    const heroF = { type: '', loc: '', price: '' };
+    const heroF = { type: '', loc: '', price: '', beds: '' };
     const HERO_TYPE = { house: /house|home|villa|duplex|bungalow/i, cottage: /cottage/i, flat: /flat|apartment/i, studio: /studio|loft|room/i };
     const passHero = (l) => {
       if (heroF.type && !HERO_TYPE[heroF.type].test(l.title)) return false;
       if (heroF.loc && String(l.area || '').split(',')[0].trim() !== heroF.loc) return false;
+      if (heroF.beds) { const b = Number(l.bedrooms); if (!hasNum(l.bedrooms) || (heroF.beds === '4' ? b < 4 : b !== Number(heroF.beds))) return false; }
       if (heroF.price) { const [a, b] = heroF.price.split('-').map(Number); const p = Number(l.price); if (p < a || p > b) return false; }
       return true;
     };
@@ -1186,7 +1192,13 @@
       sel.value = areas.includes(cur) ? cur : '';
     }
     
+    function fillFpLocs() {
+      const sel = $('fp-loc'), cur = sel.value, areas = [...new Set(listings.map(l => String(l.area || '').split(',')[0].trim()).filter(Boolean))].sort();
+      sel.innerHTML = '<option value="">All Areas</option>' + areas.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join(''); sel.value = areas.includes(cur) ? cur : '';
+    }
+    ['fp-type', 'fp-loc', 'fp-beds'].forEach(id => { $(id).onchange = () => { heroF.type = $('fp-type').value; heroF.loc = $('fp-loc').value; heroF.beds = $('fp-beds').value; renderList(); }; });
     function renderList() {
+      if ($('fp-loc').options.length <= 1 && listings.length) fillFpLocs();
       const q = $('q').value.trim().toLowerCase();
       const max = Number($('price').value);
       $('price-label').textContent = money(max);
@@ -1197,6 +1209,7 @@
       }
       $('list').dataset.mode = session ? 'n' : 'o'; if (window.syncSaved) syncSaved();
       $('list').innerHTML = rows.length ? rows.map(session ? cardHtml : rowHtml).join('') : '<div class="empty">No places match your search.</div>';
+      $('xcount').textContent = rows.length + (rows.length === 1 ? ' property' : ' properties');
       bindRows($('list'));
       $('list').querySelectorAll('.xheart').forEach(b => b.onclick = (e) => { e.stopPropagation(); toggleSaved(b.dataset.save); b.classList.toggle('on'); if (xf.has('saved')) renderList(); });
       renderFeat();
@@ -1298,7 +1311,7 @@
       document.body.classList.toggle('x4', !!session && v === 'home'); document.body.classList.toggle('lo-hero', !session && v === 'home'); $('q').placeholder = session ? 'Search suburb, street...' : 'Search';
       document.body.classList.toggle('xbrk', v === 'broker' && isAdmin);
       $('xbar').classList.add('hidden');
-      if (session && v === 'home') document.body.style.paddingBottom = '90px';
+      if (session && v === 'home') document.body.style.paddingBottom = '28px';
       if (v === 'home' && $('list').dataset.mode && $('list').dataset.mode !== (session ? 'n' : 'o')) renderList();
 
       let active = tabFor(v);
@@ -1389,7 +1402,6 @@
     }
     function closeMenu() { $('menu').classList.add('hidden'); }
     $('ll-wa').href = WA_LINK; $('ab-wa').href = WA_LINK; $('ab-tel').href = 'tel:' + TEL_NUM;
-    $('sb-list').onclick = (e) => { e.preventDefault(); $('rentals').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     $('h-menu').onclick = openMenu;
     $('h-me').onclick = openMenu;
     $('h-bell').onclick = () => toast('No new notifications');
