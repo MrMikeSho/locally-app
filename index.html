@@ -639,6 +639,11 @@
       </div>
     </section>
     <section class="xlo xpg">
+      <div id="xres" class="hidden">
+        <h2 id="xres-h" style="margin-top:8px"></h2>
+        <div class="items" id="xres-list"></div>
+        <div class="xcta" id="xres-cta"><p>Sign in to see full details, save homes and request a viewing.</p><a class="xbtn" href="#/find" id="xres-go">Sign in to continue</a></div>
+      </div>
       <div class="xcta"><p style="font-size:19px;color:#cfd8e1">Are you a landlord? List your property and we'll find you a tenant.</p><a class="xbtn" href="#/list">List your property</a></div>
       <h2>How renting <em>works</em></h2>
       <p>We connect tenants with landlords. Landlords list their homes with us; we review each one before it goes live.</p>
@@ -895,7 +900,7 @@
     <a href="#/find" data-t="find"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Find a Rental</a>
   </nav>
 
-    <nav id="hbar"><a href="#/find" id="hb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Search Rental</a><a href="#/list" id="hb-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>List Your Property</a></nav>
+    <nav id="hbar"><a href="#/home" id="hb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Search Rental</a><a href="#/list" id="hb-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>List Your Property</a></nav>
 
   <nav id="xbar" class="hidden"><button type="button" data-q="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>List Your Property</button><button type="button" data-q="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Find Your Rental</button><button type="button" data-q="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.500-8-11a4.500 4.500 0 018-2.800A4.500 4.500 0 0120 10c0 5.500-8 11-8 11z"/></svg>Saved</button></nav>
 
@@ -1626,6 +1631,21 @@
     }
     document.querySelectorAll('#find-seg button').forEach(b => b.onclick = () => setFindMode(b.dataset.m, $('v-listing').value));
     $('v-listing').onchange = showPicked;
+    function runWelcomeSearch() {
+      const type = $('hs-type').value, loc = $('hs-loc').value, price = $('hs-price').value;
+      const [a, b] = price ? price.split('-').map(Number) : [0, Infinity];
+      const rows = listings.filter(l => {
+        if (type && !HERO_TYPE[type].test(l.title)) return false;
+        if (loc && loc !== 'Mutare' && !String(l.area || '').toLowerCase().includes(loc.toLowerCase())) return false;
+        const pr = Number(l.price); return pr >= a && pr <= b;
+      });
+      $('xres').classList.remove('hidden');
+      $('xres-h').innerHTML = rows.length ? `${rows.length} ${rows.length === 1 ? 'home matches' : 'homes match'} <em>your search</em>` : 'No exact match <em>yet</em>';
+      $('xres-list').innerHTML = rows.length ? rows.map(rowHtml).join('') : '<div class="empty">Nothing matches right now. Sign in and tell the broker what you need. We will find it for you.</div>';
+      bindRows($('xres-list'));
+      $('xres').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    $('hb-search').addEventListener('click', (e) => { e.preventDefault(); runWelcomeSearch(); });
     $('hb-search').addEventListener('click', () => { try { localStorage.setItem('locally_hero', JSON.stringify({ type: $('hs-type').value, loc: $('hs-loc').value, price: $('hs-price').value })); } catch (e) {} });
     function applyHeroPrefill() {
       let h = null; try { h = JSON.parse(localStorage.getItem('locally_hero') || 'null'); localStorage.removeItem('locally_hero'); } catch (e) {}
