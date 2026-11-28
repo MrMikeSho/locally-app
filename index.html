@@ -477,6 +477,9 @@
     body.lo-hero #hbar { display: flex; }
     body.lo-hero #tabbar { display: none !important; }
 
+    .xbox { margin: 22px 0 6px; padding: 18px 16px 6px; border: 1.5px solid #2a3a48; border-radius: 20px; background: rgba(255,255,255,.02); }
+    .xbox h3 { margin: 0 0 6px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 26px; color: #fbf6ee; }
+    .xbox > p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.5; color: #8b97a3; }
     .xfeat { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .xfeat label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #cfd8e1; border: 1.5px solid var(--line); border-radius: 13px; padding: 10px; cursor: pointer; line-height: 1.25; }
     .xfeat input { width: 18px; height: 18px; flex: 0 0 18px; accent-color: var(--accent); }
@@ -722,16 +725,10 @@
       <div class="fgroup" style="margin-top:20px"><label class="lbl">Full name</label>
         <div class="frow"><div><input type="text" name="first_name" required /><span class="sublbl">First Name</span></div><div><input type="text" name="last_name" required /><span class="sublbl">Last Name</span></div></div></div>
       <div class="fgroup"><label class="lbl">Email address</label><input type="email" name="email" required /></div>
-      <div class="fgroup"><label class="lbl">Phone number</label>
-        <div class="frow pc"><div><input type="tel" name="area_code" /><span class="sublbl">Area Code</span></div><div><input type="tel" name="phone" /><span class="sublbl">Phone Number</span></div></div></div>
-      <div class="fgroup"><label class="lbl">Property title</label><input type="text" name="property_title" /></div>
+            <div class="fgroup"><label class="lbl">Property title</label><input type="text" name="property_title" /></div>
       <div class="fgroup"><label class="lbl">Property type</label><select name="property_type" id="l-type"><option>House</option><option>Cottage</option><option>Flat</option><option>Room</option><option>Townhouse</option><option>Commercial</option></select></div>
       <div class="fgroup"><label class="lbl">Neighborhood / Area</label><input type="text" name="neighborhood" list="dl-areas" /></div>
-      <div class="fgroup"><label class="lbl">Property Address<span class="req">*</span></label>
-        <input type="text" name="address" required /><span class="sublbl">Street Address</span>
-        <input type="text" name="address2" style="margin-top:18px" /><span class="sublbl">Street Address Line 2</span>
-        <div class="frow" style="margin-top:18px"><div><input type="text" name="city" /><span class="sublbl">City</span></div><div><input type="text" name="state" /><span class="sublbl">State / Province</span></div><div><input type="text" name="postal" /><span class="sublbl">Postal / Zip Code</span></div></div></div>
-      <div class="fgroup"><label class="lbl">Monthly rent (USD)</label><input type="number" inputmode="decimal" name="monthly_rent" placeholder="e.g., 23" /></div>
+            <div class="fgroup"><label class="lbl">Monthly rent (USD)</label><input type="number" inputmode="decimal" name="monthly_rent" placeholder="e.g., 23" /></div>
       <div class="fgroup"><label class="lbl">Deposit (USD)</label><input type="number" inputmode="decimal" name="deposit" placeholder="optional" /></div>
       <div class="fgroup"><label class="lbl">Bedrooms</label><input type="number" inputmode="numeric" name="bedrooms" id="l-beds" placeholder="e.g., 23" /></div>
       <div class="fgroup"><label class="lbl">Bathrooms</label><input type="number" inputmode="decimal" step="0.5" name="bathrooms" placeholder="e.g., 23" /></div>
@@ -746,6 +743,14 @@
           <svg width="64" height="64" viewBox="0 0 24 24" style="margin:0 auto" fill="none"><path d="M7 18a4 4 0 01-.5-7.97A5.5 5.5 0 0117 8.5 4.5 4.5 0 0117.5 18z" fill="#4a9bb8"/><path d="M12 15V9m0 0l-3 3m3-3l3 3" stroke="#0b1a24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div class="big">Browse Files</div><div class="small" id="img-name">Choose photos (up to 8)</div></label>
         <div class="xprev" id="img-prev"></div><span class="xhint">The first photo is the cover.</span></div>
+      <div class="xbox"><h3>Private details</h3><p>Only the broker can see these. They are shared with a tenant only after the viewing fee is paid and the broker arranges the viewing.</p>
+      <div class="fgroup"><label class="lbl">Exact address<span class="req">*</span></label>
+        <input type="text" name="address" required /><span class="sublbl">Street Address</span>
+        <input type="text" name="address2" style="margin-top:18px" /><span class="sublbl">Street Address Line 2</span>
+        <div class="frow" style="margin-top:18px"><div><input type="text" name="city" /><span class="sublbl">City</span></div><div><input type="text" name="state" /><span class="sublbl">State / Province</span></div><div><input type="text" name="postal" /><span class="sublbl">Postal / Zip Code</span></div></div></div>
+      <div class="fgroup"><label class="lbl">Phone number</label>
+        <div class="frow pc"><div><input type="tel" name="area_code" /><span class="sublbl">Area Code</span></div><div><input type="tel" name="phone" /><span class="sublbl">Phone Number</span></div></div></div>
+      </div>
       <div class="fgroup"><label class="chk"><input type="checkbox" name="agree" required /><span>By submitting this property to Locally, I agree to pay a standard broker commission upon successful tenant placement introduced via the platform.</span></label></div>
       <button class="submit" type="submit">Submit</button>
     </form>
