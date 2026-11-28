@@ -1650,7 +1650,7 @@
       });
       $('xres').classList.remove('hidden');
       $('xres-h').innerHTML = rows.length ? `${rows.length} ${rows.length === 1 ? 'home matches' : 'homes match'} <em>your search</em>` : 'No exact match <em>yet</em>';
-      $('xres-list').innerHTML = rows.length ? rows.map(rowHtml).join('') : '<div class="empty">Nothing matches right now. Sign in and tell the broker what you need. We will find it for you.</div>';
+      $('xres-list').innerHTML = rows.length ? rows.map(l => rowHtml(l).replace('<div class="st">', '<div style="margin:6px 0 2px">' + icons(l) + '</div><div class="st">')).join('') : '<div class="empty">Nothing matches right now. Sign in and tell the broker what you need. We will find it for you.</div>';
       bindRows($('xres-list'));
       $('xres').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
