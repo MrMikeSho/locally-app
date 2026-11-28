@@ -450,6 +450,7 @@
     .xsel3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
     .xsel3 select { font-size: 12.5px; padding: 0 6px; }
     #xcount { padding: 0 20px 8px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #8b97a3; }
+    .xgo { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 4px 2px; background: none; border: 0; border-bottom: 1.5px solid rgba(255,255,255,.55); color: #fff; font: 500 22px/1.2 'Inter', 'DM Sans', system-ui, sans-serif; text-shadow: 0 2px 14px rgba(0,0,0,.5); cursor: pointer; }
     .xlo { display: none; }
     body.lo-hero .xlo { display: block; padding-bottom: 120px; background: #05090d; }
     .xlo .xstep { display: flex; gap: 14px; padding: 22px 0; border-top: 1px solid var(--line); }
@@ -465,7 +466,6 @@
     .xgl .xl:last-child { margin-bottom: 4px; }
     .xgl select { appearance: none; -webkit-appearance: none; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23cfe3ff' stroke-width='1.6'/%3E%3C/svg%3E") right 2px center no-repeat; border: 0; border-bottom: 1px solid rgba(220,230,245,.45); color: #7dbbff; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 25px; padding: 0 20px 3px 0; min-width: 0; width: auto; flex: 0 1 auto; border-radius: 0; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
     .xgl select option { color: #111; font-style: normal; font-family: 'DM Sans', sans-serif; font-size: 16px; }
-    #hs-go { margin-top: 16px; width: 100%; padding: 17px 10px; border-radius: 999px; border: 1px solid rgba(120,170,235,.55); background: linear-gradient(180deg, #1c4f8f, #0f3566); color: #fff; font-family: inherit; font-weight: 600; font-size: 15px; letter-spacing: .14em; box-shadow: 0 8px 22px rgba(10,50,110,.55), inset 0 1px 0 rgba(255,255,255,.18); }
 
     body:not(.lo-hero) #hbar, body:not(.x4) #sbar { display: none !important; }
     body.x4 #sbar { display: flex; bottom: calc(22px + env(safe-area-inset-bottom)); }
@@ -637,6 +637,7 @@
         <div class="xl">in <select id="hs-loc" aria-label="Location"><option value="">Any Location</option><option value="Harare">Harare</option><option value="Bulawayo">Bulawayo</option><option value="Mutare">Mutare</option><option value="Gweru">Gweru</option><option value="Masvingo">Masvingo</option><option value="Kwekwe">Kwekwe</option><option value="Kadoma">Kadoma</option><option value="Chinhoyi">Chinhoyi</option><option value="Chitungwiza">Chitungwiza</option><option value="Epworth">Epworth</option><option value="Norton">Norton</option><option value="Marondera">Marondera</option><option value="Ruwa">Ruwa</option><option value="Bindura">Bindura</option><option value="Chegutu">Chegutu</option><option value="Zvishavane">Zvishavane</option><option value="Redcliff">Redcliff</option><option value="Rusape">Rusape</option><option value="Chipinge">Chipinge</option><option value="Chiredzi">Chiredzi</option><option value="Beitbridge">Beitbridge</option><option value="Gwanda">Gwanda</option><option value="Hwange">Hwange</option><option value="Victoria Falls">Victoria Falls</option><option value="Kariba">Kariba</option><option value="Karoi">Karoi</option><option value="Plumtree">Plumtree</option><option value="Chirundu">Chirundu</option></select></div>
         <div class="xl">at the price of <select id="hs-price" aria-label="Price"><option value="">Any Price</option><option value="50-150">$50 – $150</option><option value="150-250">$150 – $250</option><option value="250-350">$250 – $350</option><option value="350-450">$350 – $450</option><option value="450-550">$450 – $550</option><option value="550-650">$550 – $650</option></select></div>
       </div>
+      <button type="button" id="hs-go" class="xgo"><span>Search Rental</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </section>
     <section class="xlo xpg">
       <div id="xres" class="hidden">
@@ -900,7 +901,7 @@
     <a href="#/find" data-t="find"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Find a Rental</a>
   </nav>
 
-    <nav id="hbar"><a href="#/home" id="hb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Search Rental</a><a href="#/list" id="hb-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>List Your Property</a></nav>
+    <nav id="hbar"><a href="#/find" id="hb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Find a Rental</a><a href="#/list" id="hb-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>List Your Property</a></nav>
 
   <nav id="xbar" class="hidden"><button type="button" data-q="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg>List Your Property</button><button type="button" data-q="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg>Find Your Rental</button><button type="button" data-q="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.500-8-11a4.500 4.500 0 018-2.800A4.500 4.500 0 0120 10c0 5.500-8 11-8 11z"/></svg>Saved</button></nav>
 
@@ -1645,8 +1646,9 @@
       bindRows($('xres-list'));
       $('xres').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    $('hb-search').addEventListener('click', (e) => { e.preventDefault(); runWelcomeSearch(); });
-    $('hb-search').addEventListener('click', () => { try { localStorage.setItem('locally_hero', JSON.stringify({ type: $('hs-type').value, loc: $('hs-loc').value, price: $('hs-price').value })); } catch (e) {} });
+    $('hs-go').onclick = () => { storeHero(); runWelcomeSearch(); };
+    const storeHero = () => { try { localStorage.setItem('locally_hero', JSON.stringify({ type: $('hs-type').value, loc: $('hs-loc').value, price: $('hs-price').value })); } catch (e) {} };
+    $('hb-search').addEventListener('click', storeHero); $('xres-go').addEventListener('click', storeHero);
     function applyHeroPrefill() {
       let h = null; try { h = JSON.parse(localStorage.getItem('locally_hero') || 'null'); localStorage.removeItem('locally_hero'); } catch (e) {}
       if (!h) return;
