@@ -471,6 +471,20 @@
     .xprev button { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(0,0,0,.72); color: #fff; font-size: 12px; line-height: 1; cursor: pointer; }
     .xhint { display: block; font-size: 12px; color: #8b97a3; margin-top: 6px; }
 
+    .xpg { padding: 8px 20px 40px; }
+    .xpg h1 { margin: 6px 0 14px; font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.02; letter-spacing: -.01em; color: #fbf6ee; }
+    .xpg h1 em, .xpg h2 em { font-style: italic; color: #7dbbff; }
+    .xpg h2 { margin: 34px 0 12px; font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.05; color: #fbf6ee; }
+    .xpg .eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #8b97a3; margin-top: 6px; }
+    .xpg p { font-size: 15.5px; line-height: 1.65; color: #aab5c0; margin: 0 0 14px; }
+    .xpg .xbtn { display: inline-block; margin-top: 8px; padding: 13px 22px; border: 1.5px solid #cfe2f3; border-radius: 6px; color: #fff; font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; background: transparent; font-family: inherit; cursor: pointer; }
+    .xpg .xbtn.wa { border-color: #1faa59; color: #6be39a; }
+    .xpg .xcheck { display: flex; gap: 14px; align-items: flex-start; margin: 0 0 20px; }
+    .xpg .xcheck svg { flex: 0 0 24px; width: 24px; height: 24px; color: #d9a15b; margin-top: 2px; }
+    .xpg .xcheck span { font-size: 16px; line-height: 1.5; color: #e6edf3; }
+    .xpg .xrule { height: 1px; background: var(--line); margin: 30px 0 0; }
+    .xpg .xphoto { margin: 30px -20px 0; height: 240px; background: url(IMG_1152.jpeg) center/cover; }
+
     /* ---------- Search page ---------- */
     .sp-top { display: flex; align-items: center; gap: 14px; padding: calc(env(safe-area-inset-top) + 14px) 18px 10px; }
     .sp-top .search { height: 58px; }
@@ -756,6 +770,38 @@
     <h1 class="page-title">Broker Panel</h1>
     <div id="broker-body"></div>
   </section>
+
+  <!-- ===== FOR LANDLORDS ===== -->
+  <section class="view page hidden" id="view-landlords"><div class="xpg">
+    <h1>Landlords, <em>list with us</em></h1>
+    <p>Have a property to rent out in Mutare? Submit it with Locally. Renters request viewings for the homes they like, and we connect you directly with interested tenants.</p>
+    <a class="xbtn" href="#/list">List your property</a>
+    <h2>How it <em>works for you</em></h2>
+    <div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>Submit your home in minutes, with photos from your phone</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>Every listing is reviewed by the broker before it goes live</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>Renters request viewings for your home and the broker arranges them</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>We connect you directly with interested tenants</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>You agree to the broker agreement before listing</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>Questions? Message us any time</span></div>
+    <div class="xphoto"></div>
+    <h2>Talk to <em>us</em></h2>
+    <p>Not sure how it works, or want us to help you list your property? Message the broker and we'll reply.</p>
+    <a class="xbtn wa" id="ll-wa" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+  </div></section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="view page hidden" id="view-about"><div class="xpg">
+    <div class="eyebrow">About us</div>
+    <h1>Rentals in <em>Mutare</em>, made simple</h1>
+    <p>Locally is a rental broker. Landlords list their homes with us, and renters request a viewing for the ones they like.</p>
+    <p>When we can place a tenant, a once-off viewing fee is paid and we arrange the viewing. We review every listing before it goes live.</p>
+    <div class="xrule"></div>
+    <h2>For tenants</h2>
+    <p>Browsing is free and so is sending a request. We contact you on WhatsApp, and once the viewing fee is paid we arrange your viewing.</p>
+    <a class="xbtn" href="#/home" id="ab-browse">Browse listings</a>
+    <h2>For landlords</h2>
+    <p>Submit your property with photos from your phone. The broker reviews it before it goes live and connects you with interested tenants.</p>
+    <a class="xbtn" href="#/landlords">For landlords</a>
+    <div class="xphoto"></div>
+    <h2>Get in <em>touch</em></h2>
+    <p>Questions about a listing, or want to list your home? Call or message the broker.</p>
+    <a class="xbtn" id="ab-tel" href="#">Call us</a> <a class="xbtn wa" id="ab-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  </div></section>
 
   <!-- ===== PAY (opened from the WhatsApp link, no login) ===== -->
   <section class="view hidden payview" id="view-pay"><div id="pay-body"></div></section>
@@ -1210,7 +1256,7 @@
     }
 
     // ================= Router =================
-    const VIEWS = ['home', 'list', 'find', 'broker', 'search', 'login', 'detail', 'pay'];
+    const VIEWS = ['home', 'list', 'find', 'broker', 'search', 'login', 'detail', 'pay', 'landlords', 'about'];
     function tabFor(h) { return h === 'list' || h === 'find' ? h : h === 'home' ? 'home' : null; }
 
     function route() {
@@ -1225,10 +1271,10 @@
       VIEWS.forEach(x => $('view-' + x).classList.toggle('hidden', x !== v));
       closeMenu();
 
-      const showHdr = ['home', 'list', 'find', 'broker'].includes(v);
+      const showHdr = ['home', 'list', 'find', 'broker', 'landlords', 'about'].includes(v);
       $('hdr').classList.toggle('hidden', !showHdr);
-      $('hdr').classList.toggle('titled', ['list', 'find', 'broker'].includes(v));
-      $('hdr-title').textContent = ({ list: 'List Your Property', find: 'Find a Rental', broker: isAdmin ? 'Broker Dashboard' : 'Cash Flow' })[v] || '';
+      $('hdr').classList.toggle('titled', ['list', 'find', 'broker', 'landlords', 'about'].includes(v));
+      $('hdr-title').textContent = ({ list: 'List Your Property', find: 'Find a Rental', broker: isAdmin ? 'Broker Dashboard' : 'Cash Flow', landlords: 'For Landlords', about: 'About' })[v] || '';
       $('tabbar').classList.toggle('hidden', ['search', 'detail', 'pay', 'broker', 'login'].includes(v) || (session && v === 'home'));
      
       document.body.style.paddingBottom = ['search', 'detail', 'pay', 'broker', 'login'].includes(v) || (session && v === 'home') ? '0' : '';
@@ -1300,6 +1346,7 @@
       const aboutPanel = `<div class="accp hidden" id="p-about">
           <div class="pcard"><h4>Let Us Help You Find Home</h4><p>From rooms and family houses to direct landlord connections, Locally makes renting in Mutare simple, fast and transparent.</p>
             <button type="button" class="abtn" data-act="browse">Browse Listings</button>
+            <a class="abtn" href="#/about" style="background:#12212c">Read more about us</a>
             <a class="abtn wa" href="${WA_LINK}" target="_blank" rel="noopener">WhatsApp ${WA_SHOW}</a></div>
           <h3 class="gt">Why renters and landlords choose Locally</h3>
           <div class="pcard"><span class="ic">🛡️</span><h4>A One-Stop Rental Hub</h4><p>Rooms, cottages, family homes and direct landlord viewings, all in one local app.</p></div>
@@ -1313,6 +1360,7 @@
           <div class="pcard"><span class="ic">🕐</span><h4>Business hours</h4><p><b>Monday to Friday:</b> 8am to 5pm<br><b>Saturday:</b> 8am to 1pm<br><b>Sunday:</b> Closed (emergency WhatsApp only)</p></div><a class="wafab" href="${WA_LINK}" target="_blank" rel="noopener" aria-label="Chat with Locally on WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.5-.3z"/></svg></a></div>`;
       const acc = (id, label, k) => `<button type="button" class="acc" data-p="${id}" aria-expanded="false">${svg(k)}${label}${chev}</button>`;
       $('m-list').innerHTML = link('#/home', 'Home', 'home') +
+        link('#/landlords', 'For Landlords', 'home') +
         acc('p-about', 'About Locally', 'info') + aboutPanel +
         acc('p-contact', 'Contact Us', 'phone') + contactPanel +
         ((isAdmin || isViewer) ? link('#/broker', isAdmin ? 'Broker Panel' : 'Cash Flow', 'shield') : '') +
@@ -1323,6 +1371,7 @@
       $('menu').classList.remove('hidden');
     }
     function closeMenu() { $('menu').classList.add('hidden'); }
+    $('ll-wa').href = WA_LINK; $('ab-wa').href = WA_LINK; $('ab-tel').href = 'tel:' + TEL_NUM;
     $('h-menu').onclick = openMenu;
     $('h-me').onclick = openMenu;
     $('h-bell').onclick = () => toast('No new notifications');
