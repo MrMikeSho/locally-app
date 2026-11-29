@@ -503,6 +503,30 @@
     .xpg .xrule { height: 1px; background: var(--line); margin: 30px 0 0; }
     .xpg .xphoto { margin: 30px -20px 0; height: 240px; background: url(IMG_1152.jpeg) center/cover; }
 
+    .dx { padding: 22px 20px 120px; }
+    .dx .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .dx .tag { padding: 7px 12px; border: 1px solid #2f4254; color: #b8c3ce; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; border-radius: 4px; }
+    .dx h1 { margin: 0 0 10px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 38px; line-height: 1.05; color: #fbf6ee; }
+    .dx .loc { display: flex; align-items: center; gap: 8px; color: #aab5c0; font-size: 16px; margin-bottom: 18px; }
+    .dx .pr { font-family: 'Instrument Serif', Georgia, serif; font-size: 44px; color: #fbf6ee; line-height: 1; }
+    .dx .pr small { font-family: inherit; font-size: 16px; color: #aab5c0; font-family: 'DM Sans', system-ui, sans-serif; }
+    .dx h3 { display: flex; align-items: center; gap: 14px; margin: 38px 0 16px; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: #8b97a3; font-weight: 500; }
+    .dx h3::before { content: ''; width: 38px; height: 1px; background: #8b97a3; }
+    .dx .desc { font-size: 16.5px; line-height: 1.7; color: #cfd8e1; white-space: pre-line; margin: 0; }
+    .dx .pgrid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+    .dx .pcell { padding: 20px 4px 20px 0; border-bottom: 1px solid var(--line); }
+    .dx .pcell:nth-child(2n) { padding-left: 18px; border-left: 1px solid var(--line); }
+    .dx .pcell small { display: block; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: #8b97a3; margin-bottom: 8px; }
+    .dx .pcell b { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 24px; color: #fbf6ee; }
+    .dx .feat { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 16.5px; color: #e6edf3; }
+    .dx .feat i { width: 22px; height: 22px; border: 1.5px solid #8b97a3; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; color: #7dbbff; font-style: normal; font-size: 14px; flex: 0 0 22px; }
+    .dx .reqcard { margin-top: 34px; padding: 22px 18px; border: 1.5px solid #2a3a48; border-radius: 20px; }
+    .dx .reqcard h4 { margin: 0 0 8px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; color: #fbf6ee; }
+    .dx .reqcard p { margin: 0 0 16px; color: #aab5c0; font-size: 15px; line-height: 1.55; }
+    .dx .reqcard .go { display: block; text-align: center; padding: 17px; border-radius: 12px; background: #f4f0e8; color: #111; font-weight: 700; font-size: 16px; text-decoration: none; }
+    .dx .reqcard .ct { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .dx .reqcard .ct a { color: #cfd8e1; text-decoration: none; font-size: 15.5px; display: flex; gap: 12px; align-items: center; }
+
     /* ---------- Search page ---------- */
     .sp-top { display: flex; align-items: center; gap: 14px; padding: calc(env(safe-area-inset-top) + 14px) 18px 10px; }
     .sp-top .search { height: 58px; }
@@ -650,7 +674,7 @@
       <h2>How renting <em>works</em></h2>
       <p>We connect tenants with landlords. Landlords list their homes with us; we review each one before it goes live.</p>
       <a class="xbtn" href="#/landlords">I'm a landlord</a>
-      <div style="margin-top:22px"><div class="xstep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg><div><b>1. Browse for free</b><span>Look through approved listings by area, type and price. Create a free account to look around and save the homes you like.</span></div></div><div class="xstep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.500l7 3 3 7z"/><path d="M10 13.500L21 3"/></svg><div><b>2. Send a request</b><span>Sign in and request a viewing for the home you like. Requesting costs nothing.</span></div></div><div class="xstep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.500h2"/></svg><div><b>3. Pay a once-off fee</b><span>If we can place you, we WhatsApp you the fee amount and the EcoCash or Paynow payment details.</span></div></div><div class="xstep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg><div><b>4. Get your viewing</b><span>Once the fee is received, we share the exact location and arrange your viewing with the landlord.</span></div></div></div>
+      <div style="margin-top:22px"><div class="xstep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300"/></svg><div><b>1. Browse for free</b><span>Look through approved listings by area, type and price. Create a free account to look around and save the homes you like.</span></div></div><div class="xstep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.500l7 3 3 7z"/><path d="M10 13.500L21 3"/></svg><div><b>2. Send a request</b><span>Sign in and request a viewing for the home you like. Requesting costs nothing.</span></div></div><div class="xstep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.500h2"/></svg><div><b>3. Pay the viewing fee</b><span>When the broker accepts your request, a payment prompt opens on your phone. Choose EcoCash or Paynow and pay the viewing fee.</span></div></div><div class="xstep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="5"/><path d="M11.500 12.500L4 20v-3l2-.5V15l2-.5.5-1.500"/></svg><div><b>4. Get the landlord's details</b><span>After paying, you are taken to WhatsApp to send your payment confirmation. We then send you the landlord's number and the address.</span></div></div></div>
     </section>
     <div class="hero"></div>
     <div class="intro">
@@ -738,7 +762,7 @@
           <svg width="64" height="64" viewBox="0 0 24 24" style="margin:0 auto" fill="none"><path d="M7 18a4 4 0 01-.5-7.97A5.5 5.5 0 0117 8.5 4.5 4.5 0 0117.5 18z" fill="#4a9bb8"/><path d="M12 15V9m0 0l-3 3m3-3l3 3" stroke="#0b1a24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div class="big">Browse Files</div><div class="small" id="img-name">Choose photos (up to 8)</div></label>
         <div class="xprev" id="img-prev"></div><span class="xhint">The first photo is the cover.</span></div>
-      <div class="xbox"><h3>Private details</h3><p>Only the broker can see these. They are shared with a tenant only after the viewing fee is paid and the broker arranges the viewing.</p>
+      <div class="xbox"><h3>Private details</h3><p>Only the broker can see these. The landlord's number and address are sent to a tenant only after they have paid the viewing fee.</p>
       <div class="fgroup"><label class="lbl">Exact address<span class="req">*</span></label>
         <input type="text" name="address" required /><span class="sublbl">Street Address</span>
         <input type="text" name="address2" style="margin-top:18px" /><span class="sublbl">Street Address Line 2</span>
@@ -808,7 +832,7 @@
     <p>Have a property to rent out in Mutare? Submit it with Locally. Renters request viewings for the homes they like, and we connect you directly with interested tenants.</p>
     <a class="xbtn" href="#/list">List your property</a>
     <h2>How it <em>works for you</em></h2>
-    <div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>Submit your home in minutes, with photos from your phone</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>Every listing is reviewed by the broker before it goes live</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>Renters request viewings for your home and the broker arranges them</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>We connect you directly with interested tenants</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>You agree to the broker agreement before listing</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>Questions? Message us any time</span></div>
+    <div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>Submit your home in minutes, with photos from your phone</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>Every listing is reviewed by the broker before it goes live</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>Renters request a viewing and pay a viewing fee before they get your details</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>We connect you directly with interested tenants</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>You agree to the broker agreement before listing</span></div><div class="xcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l3 3 5-6"/></svg><span>Questions? Message us any time</span></div>
     <div class="xphoto"></div>
     <h2>Talk to <em>us</em></h2>
     <p>Not sure how it works, or want us to help you list your property? Message the broker and we'll reply.</p>
@@ -820,10 +844,10 @@
     <div class="eyebrow">About us</div>
     <h1>Rentals in <em>Mutare</em>, made simple</h1>
     <p>Locally is a rental broker. Landlords list their homes with us, and renters request a viewing for the ones they like.</p>
-    <p>When we can place a tenant, a once-off viewing fee is paid and we arrange the viewing. We review every listing before it goes live.</p>
+    <p>When the broker accepts a request, the tenant pays a viewing fee and confirms on WhatsApp. We then send the landlord's number and the address. We review every listing before it goes live.</p>
     <div class="xrule"></div>
     <h2>For tenants</h2>
-    <p>Browsing is free and so is sending a request. We contact you on WhatsApp, and once the viewing fee is paid we arrange your viewing.</p>
+    <p>Browsing is free and so is sending a request. When the broker accepts, you pay the viewing fee on your phone and confirm on WhatsApp. We then send you the landlord's number and the address.</p>
     <a class="xbtn" href="#/home" id="ab-browse">Browse listings</a>
     <h2>For landlords</h2>
     <p>Submit your property with photos from your phone. The broker reviews it before it goes live and connects you with interested tenants.</p>
@@ -1289,6 +1313,28 @@
       try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
       try { Promise.resolve(sb.rpc('bump_listing_view', { p_id: Number(l.id) })).catch(() => {}); } catch (e) {}
     }
+    function detailBody(l) {
+      const raw = String(l.description || '');
+      const tm = /^Type:\s*(.+)$/im.exec(raw), dm = /^Deposit:\s*(.+)$/im.exec(raw), fm = /^Features:\s*(.+)$/im.exec(raw);
+      const desc = raw.split('\n').filter(x => !/^(Type|Deposit|Features):/i.test(x.trim())).join('\n').trim();
+      const guess = (/cottage/i.test(l.title) ? 'Cottage' : /studio|loft/i.test(l.title) ? 'Studio' : /flat|apartment/i.test(l.title) ? 'Flat' : /duplex|house|home/i.test(l.title) ? 'House' : '');
+      const type = tm ? tm[1].trim() : guess;
+      const feats = (Array.isArray(l.features) && l.features.length) ? l.features : (fm ? fm[1].split(',').map(x => x.trim()).filter(Boolean) : []);
+      const cell = (k, v) => v ? `<div class="pcell"><small>${k}</small><b>${esc(v)}</b></div>` : '';
+      const bedTxt = hasNum(l.bedrooms) ? String(Number(l.bedrooms)) : '', bathTxt = hasNum(l.bathrooms) ? String(Number(l.bathrooms)) : '';
+      const cells = cell('Property type', type) + cell('Bedrooms', bedTxt) + cell('Bathrooms', bathTxt) + cell('Deposit', dm ? dm[1].trim() : '') + cell('Location', l.area) + (distKm(l) != null ? cell('Distance', fmtKm(distKm(l)) + ' away') : '');
+      const pin = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>';
+      const rented = l.status === 'Rented';
+      return `<div class="dx">
+        <div class="tags">${type ? `<span class="tag">${esc(type)}</span>` : ''}<span class="tag">${esc(l.status || 'Available')}</span></div>
+        <h1>${esc(l.title)}</h1><div class="loc">${pin}<span>${esc(l.area || '')}</span></div>
+        <div class="pr">${money(l.price)} <small>/ month</small></div>
+        ${desc ? `<h3>Description</h3><p class="desc">${esc(desc)}</p>` : ''}
+        ${cells ? `<h3>Property details</h3><div class="pgrid">${cells}</div>` : ''}
+        ${feats.length ? `<h3>Features</h3>${feats.map(f => `<div class="feat"><i>✓</i>${esc(f)}</div>`).join('')}` : ''}
+        ${rented ? '' : `<div class="reqcard"><h4>Request a viewing</h4><p>Send a request for this home. When the broker accepts, you pay the viewing fee on your phone, confirm on WhatsApp, and we send you the landlord's number and address.</p><a class="go" href="#/find/${encodeURIComponent(l.id)}">Request this rental</a></div>`}
+      </div>`;
+    }
     function renderDetail(id) {
       const l = listings.find(x => String(x.id) === String(id));
       if (!l) { location.hash = '#/home'; return; }
@@ -1296,9 +1342,7 @@
       const imgs = galleryOf(l);
       const slides = imgs.length ? imgs.map((u, i) => `<div class="slide" data-i="${i}" style="background-image:url('${esc(u)}')"></div>`).join('') : `<div class="slide" style="${thumbBg(l)};cursor:default"></div>`;
       $('view-detail').innerHTML = `<div class="gal-wrap"><div class="gal" id="gal">${slides}</div><div class="wm"></div>${imgs.length > 1 ? `<div class="gal-count" id="gal-count">1 / ${imgs.length}</div>` : ''}<button class="d-back" id="d-back"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
-        <div class="d-body"><h2>${esc(l.title)}</h2><div class="st" style="color:var(--muted)">${esc(l.area)} • ${statusBadge(l.status)}${distKm(l) != null ? ` • ${fmtKm(distKm(l))} away` : ''}</div>
-        <div class="price">${money(l.price)}/mo</div>${factsHtml(l)}<p>${esc(l.description || '')}</p>
-        ${l.status === 'Rented' ? '' : `<a href="#/find/${encodeURIComponent(l.id)}" class="submit" style="display:block;text-align:center;line-height:68px;margin-top:34px">Request this rental</a>`}</div>`;
+        ${detailBody(l)}`;
       bumpView(l);
       $('d-back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#/home');
       if (imgs.length) {
