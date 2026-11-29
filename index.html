@@ -1366,7 +1366,7 @@
         location.replace('#/login'); return;
       }
       VIEWS.forEach(x => $('view-' + x).classList.toggle('hidden', x !== v));
-      closeMenu();
+      closeMenu(); prefillMe();
 
       const showHdr = ['home', 'list', 'find', 'broker', 'landlords', 'about'].includes(v);
       $('hdr').classList.toggle('hidden', !showHdr);
@@ -1577,8 +1577,19 @@
 
     function syncSaved() { const b = document.getElementById('x-saved'); if (!b) return; b.classList.toggle('on', xf.has('saved')); document.getElementById('x-saved-n').textContent = savedIds.length || ''; }
     document.getElementById('x-saved').onclick = () => { xf.has('saved') ? xf.delete('saved') : xf.add('saved'); buildChips(); renderList(); syncSaved(); document.getElementById('xrent').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    function prefillMe() {
+      const u = session && session.user; if (!u) return;
+      const md = u.user_metadata || {};
+      const full = String(md.full_name || md.name || '').trim().split(/\s+/);
+      const first = md.first_name || full[0] || '', last = md.last_name || full.slice(1).join(' ');
+      document.querySelectorAll('#form-list, #form-find, #form-view').forEach(fm => {
+        [['first_name', first], ['last_name', last], ['email', u.email || '']].forEach(([n, v]) => {
+          const i = fm.elements[n]; if (i && !i.value && v) i.value = v;
+        });
+      });
+    }
     function renderMe() {
-      const u = session && session.user, b = $('h-me');
+      prefillMe(); const u = session && session.user, b = $('h-me');
       if (!u) { b.classList.add('hidden'); return; }
       const md = u.user_metadata || {};
       const full = String(md.full_name || md.name || (u.email || '').split('@')[0] || '').trim(), first = full.split(/\s+/)[0];
