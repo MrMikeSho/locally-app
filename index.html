@@ -457,7 +457,7 @@
     .xlo { display: none; }
     body.lo-hero .xlo { display: block; padding-bottom: 120px; background: #05090d; }
     .xlo .xstep { display: flex; gap: 14px; padding: 22px 0; border-top: 1px solid var(--line); }
-    .xlo .xstep svg { flex: 0 0 24px; width: 24px; height: 24px; color: #d9a15b; margin-top: 4px; }
+    .xlo .xstep svg { flex: 0 0 24px; width: 24px; height: 24px; color: var(--accent); margin-top: 4px; }
     .xlo .xstep b { display: block; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 24px; color: #fbf6ee; margin-bottom: 6px; }
     .xlo .xstep span { font-size: 15px; line-height: 1.6; color: #aab5c0; }
     .xlo .xcta { text-align: center; padding: 10px 0 18px; }
@@ -1060,7 +1060,7 @@
     function updateNet() {
       const bar = $('offline-bar');
       if (!navigator.onLine || fromCache) {
-        bar.textContent = fromCache && savedAt ? `You're offline. Showing listings saved ${new Date(savedAt).toLocaleDateString()}.` : "You're offline. Showing what's saved on this device.";
+        bar.textContent = "You're offline";
         bar.classList.remove('hidden');
       } else bar.classList.add('hidden');
     }
