@@ -1969,20 +1969,20 @@
         data.forEach(t => { if (t.type === 'income') inc += Number(t.amount); else exp += Number(t.amount); });
         const f = n => '$' + n.toFixed(2);
         const vw = await sb.from('cashflow_viewers').select('*').order('created_at');
-        const shareBlock = vw.error ? '' : `<div class="rec"><b>Share Cash Flow (read-only)</b><div class="hint">These Gmail accounts can sign in to Locally and see ONLY Cash Flow. They cannot add, change or delete anything.</div>
+        const shareBlock = (!isAdmin || vw.error) ? '' : `<div class="rec"><b>Share Cash Flow (read-only)</b><div class="hint">These Gmail accounts can sign in to Locally and see ONLY Cash Flow. They cannot add, change or delete anything.</div>
           ${(vw.data || []).map(v => `<div style="margin-top:8px">${esc(v.email)} <button data-cvdel="${esc(v.email)}" style="margin-left:8px">Remove</button></div>`).join('')}
           <input id="cv-email" type="email" placeholder="name@gmail.com" style="margin-top:10px;width:100%;height:38px;padding:0 12px;border-radius:13px;border:1.5px solid var(--line);background:#02060a;color:#fff;font:inherit;font-size:15px" />
           <div class="vbtns"><button class="go" id="cv-add">Share</button></div></div>`;
         cash.innerHTML = `<div class="panel">
           <div class="rec"><b>Income</b> ${f(inc)} &nbsp;•&nbsp; <b>Expenses</b> ${f(exp)} &nbsp;•&nbsp; <b>Net</b> ${f(inc - exp)}</div>
-          <div class="rec"><b>Log a transaction</b><br>
+          ${isAdmin ? `<div class="rec"><b>Log a transaction</b><br>
             <select id="tx-type"><option value="income">Income (+)</option><option value="expense">Expense (-)</option></select>
             <input id="tx-amount" type="number" step="0.01" min="0" placeholder="Amount (USD)" />
             <input id="tx-cat" type="text" maxlength="60" placeholder="Category, e.g. Broker fee, Hosting" />
             <input id="tx-note" type="text" maxlength="200" placeholder="Note (optional)" />
-            <div class="vbtns"><button class="go" id="tx-save">Save</button></div></div>
+            <div class="vbtns"><button class="go" id="tx-save">Save</button></div></div>` : ''}
           ${data.map(t => `<div class="rec"><b>${t.type === 'income' ? '+' : '-'}${f(Number(t.amount))}</b> • ${esc(t.category)}<br>${esc(t.note || '')}
-            <div class="meta">${new Date(t.created_at).toLocaleString()} <button data-del="${esc(t.id)}" style="margin-left:8px">Delete</button></div></div>`).join('')}${shareBlock}</div>`;
+            <div class="meta">${new Date(t.created_at).toLocaleString()}${isAdmin ? ` <button data-del="${esc(t.id)}" style="margin-left:8px">Delete</button>` : ''}</div></div>`).join('')}${shareBlock}</div>`;
       }
       $('b-cash').onclick = () => { if (cash.innerHTML) { cash.innerHTML = ''; return; } cash.innerHTML = '<div class="panel"><div class="rec">Loading…</div></div>'; drawCash(); };
       cash.onclick = async (e) => {
