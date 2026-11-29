@@ -1083,6 +1083,18 @@
     const toggleSaved = (id) => { setTimeout(() => window.syncSaved && syncSaved(), 0); id = String(id); savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id]; try { localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds)); } catch (e) {} };
     const FEATURES = ['Solar Backup', 'Borehole Water', 'En-suite', 'WiFi included in rent', 'Water included in rent', 'ZESA (electricity) included in rent'];
     const hasFeat = (l, f) => Array.isArray(l.features) && l.features.includes(f);
+    // Landlord ticks features on the form; they are saved in the description's "Features:" line. Turn them into listing features for the icons/filters.
+    function featsFromDesc(d) {
+      const m = /Features:\s*(.+)/i.exec(String(d || '')); if (!m) return [];
+      const t = m[1], out = [];
+      if (/solar|backup power/i.test(t)) out.push('Solar Backup');
+      if (/borehole/i.test(t)) out.push('Borehole Water');
+      if (/wi-?fi/i.test(t)) out.push('WiFi included in rent');
+      if (/en-?suite/i.test(t)) out.push('En-suite');
+      if (/water included/i.test(t)) out.push('Water included in rent');
+      if (/zesa|electricity included/i.test(t)) out.push('ZESA (electricity) included in rent');
+      return out;
+    }
     const hasNum = (v) => v != null && v !== '' && !isNaN(Number(v));
     function factBits(l) {
       const bits = [];
@@ -1154,6 +1166,7 @@
     }
 
     // Explore card (new look). Same fields as the old row: photo, status, price, title, area, distance.
+    const IC_WIFI = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.500 12.500a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.500" r=".6" fill="currentColor"/></svg>';
     const IC = { bed: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-7a2 2 0 012-2h14a2 2 0 012 2v7M3 15h18M7 9V7h4v2"/></svg>', bath: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a4 4 0 01-4 4H8a4 4 0 01-4-4zM6 12V6a2 2 0 014 0M7 19l-1 2M17 19l1 2"/></svg>', sun: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/></svg>', drop: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.500 6 11a6 6 0 01-12 0c0-4.500 6-11 6-11z"/></svg>' };
     const icons = (l) => {
       const b = [];
@@ -1161,6 +1174,7 @@
       if (hasNum(l.bathrooms)) b.push(`<i>${IC.bath}${Number(l.bathrooms)}</i>`);
       if (hasFeat(l, 'Solar Backup')) b.push(`<i style="color:#facc15">${IC.sun}</i>`);
       if (hasFeat(l, 'Borehole Water')) b.push(`<i style="color:#7cc8e8">${IC.drop}</i>`);
+      if (hasFeat(l, 'WiFi included in rent')) b.push(`<i style="color:#c4b5fd">${IC_WIFI}</i>`);
       return b.length ? `<span class="gic">${b.join('')}</span>` : '';
     };
     const suburb = (l) => { const a = String(l.area || '').split(',')[0].trim(); return a && !/^mutare$/i.test(a) ? a : l.title; };
@@ -1779,7 +1793,7 @@
         if (r.monthly_rent == null || !r.property_title) { toast('This submission needs a title and a monthly rent before it can be published.'); return; }
         const pt = r.latitude != null ? { lat: r.latitude, lng: r.longitude } : coordsFor(r.neighborhood, r.city, r.address2);
         const row = { title: r.property_title, area: (r.neighborhood || r.city || '').trim(), price: r.monthly_rent, status: 'Available', description: r.description || null,
-          image_url: r.image_url || null, images: (Array.isArray(r.images) && r.images.length) ? r.images : null, latitude: pt ? pt.lat : null, longitude: pt ? pt.lng : null, bedrooms: r.bedrooms ?? null, bathrooms: r.bathrooms ?? null };
+          image_url: r.image_url || null, images: (Array.isArray(r.images) && r.images.length) ? r.images : null, latitude: pt ? pt.lat : null, longitude: pt ? pt.lng : null, bedrooms: r.bedrooms ?? null, bathrooms: r.bathrooms ?? null, features: featsFromDesc(r.description) };
         if (!confirm(`Publish "${row.title}" in ${row.area || '(no area)'} at ${money(row.price)}/mo?\n\nThe street address and phone number stay private.`)) return;
         b.disabled = true;
         const ins = await sb.from('listings').insert(row).select('id').single();
