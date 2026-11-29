@@ -646,11 +646,6 @@
       <button type="button" id="hs-go" class="xgo"><span>Search Rental</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </section>
     <section class="xlo xpg">
-      <div id="xres" class="hidden">
-        <h2 id="xres-h" style="margin-top:8px"></h2>
-        <div class="items" id="xres-list"></div>
-        <div class="xcta" id="xres-cta"><p>Sign in to see full details, save homes and request a viewing.</p><a class="xbtn" href="#/find" id="xres-go">Sign in to continue</a></div>
-      </div>
       <div class="xcta"><p style="font-size:19px;color:#cfd8e1">Are you a landlord? List your property and we'll find you a tenant.</p><a class="xbtn" href="#/list">List your property</a></div>
       <h2>How renting <em>works</em></h2>
       <p>We connect tenants with landlords. Landlords list their homes with us; we review each one before it goes live.</p>
@@ -1640,23 +1635,9 @@
     }
     document.querySelectorAll('#find-seg button').forEach(b => b.onclick = () => setFindMode(b.dataset.m, $('v-listing').value));
     $('v-listing').onchange = showPicked;
-    function runWelcomeSearch() {
-      const type = $('hs-type').value, loc = $('hs-loc').value, price = $('hs-price').value;
-      const [a, b] = price ? price.split('-').map(Number) : [0, Infinity];
-      const rows = listings.filter(l => {
-        if (type && !HERO_TYPE[type].test(l.title)) return false;
-        if (loc && loc !== 'Mutare' && !String(l.area || '').toLowerCase().includes(loc.toLowerCase())) return false;
-        const pr = Number(l.price); return pr >= a && pr <= b;
-      });
-      $('xres').classList.remove('hidden');
-      $('xres-h').innerHTML = rows.length ? `${rows.length} ${rows.length === 1 ? 'home matches' : 'homes match'} <em>your search</em>` : 'No exact match <em>yet</em>';
-      $('xres-list').innerHTML = rows.length ? rows.map(rowHtml).join('') : '<div class="empty">Nothing matches right now. Sign in and tell the broker what you need. We will find it for you.</div>';
-      bindRows($('xres-list'));
-      $('xres').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    $('hs-go').onclick = () => { storeHero(); runWelcomeSearch(); };
+    $('hs-go').onclick = () => { storeHero(); location.hash = '#/find'; };
     const storeHero = () => { try { localStorage.setItem('locally_hero', JSON.stringify({ type: $('hs-type').value, loc: $('hs-loc').value, price: $('hs-price').value })); } catch (e) {} };
-    $('hb-search').addEventListener('click', storeHero); $('xres-go').addEventListener('click', storeHero);
+    $('hb-search').addEventListener('click', storeHero);
     function applyHeroPrefill() {
       let h = null; try { h = JSON.parse(localStorage.getItem('locally_hero') || 'null'); localStorage.removeItem('locally_hero'); } catch (e) {}
       if (!h) return;
