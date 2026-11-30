@@ -1,8 +1,26 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "zw.co.locally.app",
-        "sha256_cert_fingerprints": ["69:83:9D:D7:DA:EF:C1:39:E3:C1:76:6D:DF:35:B4:64:85:4E:90:B2:A4:69:91:88:BE:38:40:51:E1:04:81:BC"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "zw.co.locally.app",
+      "sha256_cert_fingerprints": [
+        "69:83:9D:D7:DA:EF:C1:39:E3:C1:76:6D:DF:35:B4:64:85:4E:90:B2:A4:69:91:88:BE:38:40:51:E1:04:81:BC"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "zw.co.locally.twa",
+      "sha256_cert_fingerprints": [
+        "1C:89:02:E6:3A:F4:22:23:2C:FC:84:4B:70:8B:1D:B5:CF:2C:C3:25:9F:69:86:72:F1:CB:91:4A:C8:85:26:3E"
+      ]
+    }
+  }
+]
