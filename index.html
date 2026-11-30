@@ -843,6 +843,29 @@
   </div></section>
 
   <!-- ===== ABOUT ===== -->
+  <section class="view page hidden" id="view-delete"><div class="xpg">
+    <div class="eyebrow">Your account</div>
+    <h1>Delete your <em>account</em></h1>
+    <p>You can delete your Locally account and your personal data at any time.</p>
+    <div id="del-out" class="hidden">
+      <p>Sign in with the account you want to delete, then come back here to confirm.</p>
+      <button type="button" class="xbtn" id="del-signin">Sign in</button>
+    </div>
+    <div id="del-in" class="hidden">
+      <div class="xbox"><h3>What will be deleted</h3>
+        <p>Your sign-in, the properties you submitted with their private address and phone number, your rental and viewing requests, and photos from properties that were never published.</p>
+        <p>Properties already published stay on the site without your personal details. Payment totals in our records stay, without your name.</p>
+      </div>
+      <p style="margin-top:18px">Signed in as <b id="del-email"></b>. This cannot be undone.</p>
+      <label class="lbl" for="del-confirm" style="display:block;margin-top:12px">Type DELETE to confirm</label>
+      <input id="del-confirm" type="text" autocomplete="off" autocapitalize="characters" style="width:100%;height:50px;padding:0 14px;border-radius:14px;border:1.5px solid #2a3a48;background:#02060a;color:#fff;font:inherit;font-size:16px" />
+      <div class="notice" id="n-del" style="margin:14px 0 0"></div>
+      <button type="button" class="xbtn" id="del-go" style="border-color:#c0504d;color:#ff8d8a">Delete my account</button>
+    </div>
+    <div class="xrule"></div>
+    <p>Prefer email? Write to <a href="mailto:locally.zw@gmail.com">locally.zw@gmail.com</a> from the email address on your account and ask us to delete it.</p>
+  </div></section>
+
   <section class="view page hidden" id="view-about"><div class="xpg">
     <div class="eyebrow">About us</div>
     <h1>Rentals in <em>Mutare</em>, made simple</h1>
@@ -1356,7 +1379,7 @@
     }
 
     // ================= Router =================
-    const VIEWS = ['home', 'list', 'find', 'broker', 'search', 'login', 'detail', 'pay', 'landlords', 'about'];
+    const VIEWS = ['home', 'list', 'find', 'broker', 'search', 'login', 'detail', 'pay', 'landlords', 'about', 'delete'];
     function tabFor(h) { return h === 'list' || h === 'find' ? h : h === 'home' ? 'home' : null; }
 
     function route() {
@@ -1369,12 +1392,12 @@
         location.replace('#/login'); return;
       }
       VIEWS.forEach(x => $('view-' + x).classList.toggle('hidden', x !== v));
-      closeMenu(); prefillMe();
+      closeMenu(); prefillMe(); if (v === 'delete') renderDelete();
 
-      const showHdr = ['home', 'list', 'find', 'broker', 'landlords', 'about'].includes(v);
+      const showHdr = ['home', 'list', 'find', 'broker', 'landlords', 'about', 'delete'].includes(v);
       $('hdr').classList.toggle('hidden', !showHdr);
-      $('hdr').classList.toggle('titled', ['list', 'find', 'broker', 'landlords', 'about'].includes(v));
-      $('hdr-title').textContent = ({ list: 'List Your Property', find: 'Find a Rental', broker: isAdmin ? 'Broker Dashboard' : 'Cash Flow', landlords: 'For Landlords', about: 'About' })[v] || '';
+      $('hdr').classList.toggle('titled', ['list', 'find', 'broker', 'landlords', 'about', 'delete'].includes(v));
+      $('hdr-title').textContent = ({ list: 'List Your Property', find: 'Find a Rental', broker: isAdmin ? 'Broker Dashboard' : 'Cash Flow', landlords: 'For Landlords', about: 'About', delete: 'Delete' })[v] || '';
       $('tabbar').classList.toggle('hidden', ['search', 'detail', 'pay', 'broker', 'login'].includes(v) || (session && v === 'home'));
      
       document.body.style.paddingBottom = ['search', 'detail', 'pay', 'broker', 'login'].includes(v) || (session && v === 'home') ? '0' : '';
@@ -1465,6 +1488,7 @@
         acc('p-contact', 'Contact Us', 'phone') + contactPanel +
         ((isAdmin || isViewer) ? link('#/broker', isAdmin ? 'Broker Panel' : 'Cash Flow', 'shield') : '') +
         `<div class="sep"></div><a href="${PRIVACY_URL}" target="_blank" rel="noopener">${svg('doc')}Privacy Policy</a>` +
+        (session ? link('#/delete', 'Delete my account', 'doc') : '') +
         (session ? `<button id="m-out">${svg('out')}Sign out<span style="font-weight:400;color:#8b97a3;font-size:12.5px;margin-left:auto;overflow:hidden;text-overflow:ellipsis;max-width:46%">${esc(session.user.email || '')}</span></button>` : link('#/login', 'Sign in', 'user'));
       if (session) $('m-out').onclick = async () => { await sb.auth.signOut(); session = null; isAdmin = false; location.hash = '#/home'; location.reload(); };
       $('menu').querySelector('.m-sheet').classList.remove('tall');
@@ -1591,6 +1615,26 @@
         });
       });
     }
+    function renderDelete() {
+      $('del-out').classList.toggle('hidden', !!session); $('del-in').classList.toggle('hidden', !session);
+      if (session) { $('del-email').textContent = session.user.email || ''; $('del-confirm').value = ''; setNotice('n-del', ''); }
+    }
+    $('del-signin').onclick = () => { localStorage.setItem('locally_after', '#/delete'); location.hash = '#/login'; };
+    $('del-go').onclick = async () => {
+      if ($('del-confirm').value.trim() !== 'DELETE') { setNotice('n-del', 'Type DELETE in capital letters to confirm.', false); return; }
+      if (!navigator.onLine) { setNotice('n-del', "You're offline. Please reconnect and try again.", false); return; }
+      const btn = $('del-go'); btn.disabled = true; setNotice('n-del', '');
+      try {
+        const { data } = await sb.auth.getSession(); const tok = data && data.session && data.session.access_token;
+        if (!tok) throw new Error('Please sign in again.');
+        const r = await fetch('/api/delete-account', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ confirm: 'DELETE' }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || 'Could not delete your account.');
+        try { await sb.auth.signOut(); } catch (e) {}
+        setNotice('n-del', 'Your account has been deleted.', true);
+        setTimeout(() => { location.hash = '#/home'; location.reload(); }, 2500);
+      } catch (err) { setNotice('n-del', err.message || String(err), false); btn.disabled = false; }
+    };
     function renderMe() {
       prefillMe(); const u = session && session.user, b = $('h-me');
       if (!u) { b.classList.add('hidden'); return; }
