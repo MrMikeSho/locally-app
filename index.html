@@ -868,7 +868,7 @@
 
   <section class="view page hidden" id="view-about"><div class="xpg">
     <div class="eyebrow">About us</div>
-    <h1>Rentals in <em id="about-city">Mutare</em>, made simple</h1>
+    <h1>Rentals in <em id="about-city">Zimbabwe</em>, made simple</h1>
     <p>Locally is a rental broker. Landlords list their homes with us, and renters request a viewing for the ones they like.</p>
     <p>When the broker accepts a request, the tenant pays a viewing fee and confirms on WhatsApp. We then send the landlord's number and the address. We review every listing before it goes live.</p>
     <div class="xrule"></div>
@@ -1392,7 +1392,7 @@
         location.replace('#/login'); return;
       }
       VIEWS.forEach(x => $('view-' + x).classList.toggle('hidden', x !== v));
-      closeMenu(); prefillMe(); if (v === 'delete') renderDelete();
+      closeMenu(); prefillMe(); if (v === 'delete') renderDelete(); if (v === 'about') geoPlace();
 
       const showHdr = ['home', 'list', 'find', 'broker', 'landlords', 'about', 'delete'].includes(v);
       $('hdr').classList.toggle('hidden', !showHdr);
@@ -1640,11 +1640,32 @@
       const first = String(md.first_name || md.full_name || md.name || '').trim().split(/\s+/)[0];
       $('xwelcome').textContent = first ? 'Welcome ' + first + ' To Your Next Home' : 'Welcome To Your Next Home';
     }
+    let placeTown = '';
     function paintPlace(p) {
+      if (placeTown) return;
       let t = '';
-      if (p && p.city) t = p.city;
-      else if (p && p.country) { try { t = new Intl.DisplayNames(['en'], { type: 'region' }).of(p.country) || ''; } catch (e) {} }
-      $('about-city').textContent = t || 'Mutare';
+      if (p && p.country) { try { t = new Intl.DisplayNames(['en'], { type: 'region' }).of(p.country) || ''; } catch (e) {} }
+      $('about-city').textContent = t || 'Zimbabwe';
+    }
+    // Real position (only if the visitor allows it): the nearest known town within 30 km. Nothing leaves the phone.
+    const GEO_TOWNS = [['Harare',-17.8292,31.0522],['Bulawayo',-20.1325,28.6265],['Mutare',-18.9707,32.6709],['Gweru',-19.45,29.8167],['Masvingo',-20.0744,30.8328],['Kwekwe',-18.9281,29.8149],['Kadoma',-18.3328,29.915],['Chinhoyi',-17.3667,30.2],['Chitungwiza',-18.0127,31.0756],['Epworth',-17.89,31.1475],['Norton',-17.8833,30.7],['Marondera',-18.1853,31.5519],['Ruwa',-17.89,31.2433],['Bindura',-17.3019,31.3306],['Chegutu',-18.13,30.14],['Zvishavane',-20.3333,30.0333],['Redcliff',-19.0333,29.7833],['Rusape',-18.5289,32.1253],['Chipinge',-20.1883,32.6236],['Chiredzi',-21.05,31.6667],['Beitbridge',-22.2167,30],['Gwanda',-20.9333,29],['Hwange',-18.3667,26.5],['Victoria Falls',-17.9243,25.8572],['Kariba',-16.5167,28.8],['Karoi',-16.8167,29.6833],['Plumtree',-20.4833,27.8167],['Chirundu',-16.0333,28.85]];
+    function nearestTown(lat, lon) {
+      const R = Math.PI / 180; let best = null, bd = 1e9;
+      GEO_TOWNS.forEach(([n, a, b]) => {
+        const x = (b - lon) * R * Math.cos(((a + lat) / 2) * R), y = (a - lat) * R, d = Math.sqrt(x * x + y * y) * 6371;
+        if (d < bd) { bd = d; best = n; }
+      });
+      return bd <= 30 ? best : null;
+    }
+    function geoPlace() {
+      try {
+        if (!navigator.geolocation || localStorage.getItem('locally_geo') === 'no') return;
+        const c = sessionStorage.getItem('locally_town'); if (c) { placeTown = c; $('about-city').textContent = c; return; }
+      } catch (e) { return; }
+      navigator.geolocation.getCurrentPosition((pos) => {
+        const t = nearestTown(pos.coords.latitude, pos.coords.longitude);
+        if (t) { placeTown = t; $('about-city').textContent = t; try { sessionStorage.setItem('locally_town', t); } catch (e) {} }
+      }, (err) => { if (err && err.code === 1) { try { localStorage.setItem('locally_geo', 'no'); } catch (e) {} } }, { timeout: 8000, maximumAge: 600000 });
     }
     async function loadPlace() {
       try { const c = sessionStorage.getItem('locally_place'); if (c) { paintPlace(JSON.parse(c)); return; } } catch (e) {}
