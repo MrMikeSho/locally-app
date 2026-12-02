@@ -454,8 +454,8 @@
     body.lo-hero #xhero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(180deg, rgba(5,9,13,0) 0%, rgba(5,9,13,.55) 45%, #05090d 100%); pointer-events: none; z-index: 0; }
     body.lo-hero #xhero > * { position: relative; z-index: 1; }
     .xgo { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 4px 2px; background: none; border: 0; border-bottom: 1.5px solid rgba(255,255,255,.55); color: #fff; font: 500 22px/1.2 'Inter', 'DM Sans', system-ui, sans-serif; text-shadow: 0 2px 14px rgba(0,0,0,.5); cursor: pointer; }
-    /* Hold the first paint until the script has chosen the right look (no old-layout blink); shows by itself after 3s as a safety. */
-    body.boot #view-home, body.boot #hdr, body.boot #tabbar { visibility: hidden; animation: bootshow 0s linear 3s forwards; }
+    /* Hold the first paint until the script has chosen the right look (no old-layout blink); shows by itself after 20s only if the script never starts. */
+    body.boot #view-home, body.boot #hdr, body.boot #tabbar { visibility: hidden; animation: bootshow 0s linear 20s forwards; }
     @keyframes bootshow { to { visibility: visible; } }
     .xlo { display: none; }
     body.lo-hero .xlo { display: block; padding-bottom: 120px; background: #05090d; }
