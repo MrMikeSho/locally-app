@@ -666,7 +666,7 @@
     <section id="xhero">
       <h2 class="xh">Welcome to Your <em>Next</em> Home</h2>
       <div class="xgl">
-        <div class="xl">I am looking for a <select id="hs-type" aria-label="Type"><option value="">Any Type</option><option value="house">House</option><option value="cottage">Cottage</option><option value="flat">Flat</option><option value="studio">Studio</option></select></div>
+        <div class="xl">I am looking for a <select id="hs-type" aria-label="Type"><option value="">Any Type</option><option value="house">House</option><option value="cottage">Cottage</option><option value="flat">Flat</option><option value="shop">Shop Space To Let</option></select></div>
         <div class="xl">in <select id="hs-loc" aria-label="Location"><option value="">Any Location</option><option value="Harare">Harare</option><option value="Bulawayo">Bulawayo</option><option value="Mutare">Mutare</option><option value="Gweru">Gweru</option><option value="Masvingo">Masvingo</option><option value="Kwekwe">Kwekwe</option><option value="Kadoma">Kadoma</option><option value="Chinhoyi">Chinhoyi</option><option value="Chitungwiza">Chitungwiza</option><option value="Epworth">Epworth</option><option value="Norton">Norton</option><option value="Marondera">Marondera</option><option value="Ruwa">Ruwa</option><option value="Bindura">Bindura</option><option value="Chegutu">Chegutu</option><option value="Zvishavane">Zvishavane</option><option value="Redcliff">Redcliff</option><option value="Rusape">Rusape</option><option value="Chipinge">Chipinge</option><option value="Chiredzi">Chiredzi</option><option value="Beitbridge">Beitbridge</option><option value="Gwanda">Gwanda</option><option value="Hwange">Hwange</option><option value="Victoria Falls">Victoria Falls</option><option value="Kariba">Kariba</option><option value="Karoi">Karoi</option><option value="Plumtree">Plumtree</option><option value="Chirundu">Chirundu</option></select></div>
         <div class="xl">at the price of <select id="hs-price" aria-label="Price"><option value="">Any Price</option><option value="50-150">$50 – $150</option><option value="150-250">$150 – $250</option><option value="250-350">$250 – $350</option><option value="350-450">$350 – $450</option><option value="450-550">$450 – $550</option><option value="550-650">$550 – $650</option></select></div>
       </div>
@@ -1250,7 +1250,7 @@
 
     // ---- Welcome hero search (logged-out Home) ----
     const heroF = { type: '', loc: '', price: '', beds: '' };
-    const HERO_TYPE = { house: /house|home|villa|duplex|bungalow/i, cottage: /cottage/i, flat: /flat|apartment/i, studio: /studio|loft|room/i };
+    const HERO_TYPE = { house: /house|home|villa|duplex|bungalow/i, cottage: /cottage/i, flat: /flat|apartment/i, studio: /studio|loft|room/i, shop: /shop|retail|office|commercial|space/i };
     const passHero = (l) => {
       if (heroF.type && !HERO_TYPE[heroF.type].test(l.title)) return false;
       if (heroF.loc && String(l.area || '').split(',')[0].trim() !== heroF.loc) return false;
@@ -1760,7 +1760,7 @@
       const f = $('form-find');
       if (h.loc) f.elements.neighborhood.value = h.loc;
       if (h.price) f.elements.budget.value = h.price.split('-')[1] || '';
-      const tier = { house: 'house_2_3', cottage: 'cottage_1_4', flat: 'cottage_1_4', studio: 'cottage_1_4' }[h.type];
+      const tier = { house: 'house_2_3', cottage: 'cottage_1_4', flat: 'cottage_1_4', studio: 'cottage_1_4', shop: 'cottage_1_4' }[h.type];
       if (tier) f.elements.property_tier.value = tier;
     }
 
