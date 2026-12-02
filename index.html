@@ -729,7 +729,7 @@
         <input type="range" id="radius" min="1" max="51" step="1" value="51" />
       </div>
     </div>
-    <div class="xsec"><h2>Welcome To Your Next Home</h2><a href="#/home" id="xsee">See All</a></div>
+    <div class="xsec"><h2 id="xwelcome">Welcome To Your Next Home</h2><a href="#/home" id="xsee">See All</a></div>
     <div id="xfeat"></div>
     <div id="xmap-wrap" class="hidden"><button type="button" id="xmap-x">✕ Close map</button><div id="xmap"></div></div>
     <div id="xpager" style="display:none"><i></i></div>
@@ -868,7 +868,7 @@
 
   <section class="view page hidden" id="view-about"><div class="xpg">
     <div class="eyebrow">About us</div>
-    <h1>Rentals in <em>Mutare</em>, made simple</h1>
+    <h1>Rentals in <em id="about-city">Mutare</em>, made simple</h1>
     <p>Locally is a rental broker. Landlords list their homes with us, and renters request a viewing for the ones they like.</p>
     <p>When the broker accepts a request, the tenant pays a viewing fee and confirms on WhatsApp. We then send the landlord's number and the address. We review every listing before it goes live.</p>
     <div class="xrule"></div>
@@ -1635,8 +1635,27 @@
         setTimeout(() => { location.hash = '#/home'; location.reload(); }, 2500);
       } catch (err) { setNotice('n-del', err.message || String(err), false); btn.disabled = false; }
     };
+    function paintWelcome() {
+      const u = session && session.user, md = (u && u.user_metadata) || {};
+      const first = String(md.first_name || md.full_name || md.name || '').trim().split(/\s+/)[0];
+      $('xwelcome').textContent = first ? 'Welcome ' + first + ' To Your Next Home' : 'Welcome To Your Next Home';
+    }
+    function paintPlace(p) {
+      let t = '';
+      if (p && p.city) t = p.city;
+      else if (p && p.country) { try { t = new Intl.DisplayNames(['en'], { type: 'region' }).of(p.country) || ''; } catch (e) {} }
+      $('about-city').textContent = t || 'Mutare';
+    }
+    async function loadPlace() {
+      try { const c = sessionStorage.getItem('locally_place'); if (c) { paintPlace(JSON.parse(c)); return; } } catch (e) {}
+      try {
+        const r = await fetch('/api/where', { cache: 'no-store' }); if (!r.ok) return;
+        const p = await r.json(); paintPlace(p);
+        try { sessionStorage.setItem('locally_place', JSON.stringify(p)); } catch (e) {}
+      } catch (e) { /* offline: keeps Mutare */ }
+    }
     function renderMe() {
-      prefillMe(); const u = session && session.user, b = $('h-me');
+      prefillMe(); paintWelcome(); const u = session && session.user, b = $('h-me');
       if (!u) { b.classList.add('hidden'); return; }
       const md = u.user_metadata || {};
       const full = String(md.full_name || md.name || (u.email || '').split('@')[0] || '').trim(), first = full.split(/\s+/)[0];
@@ -2194,7 +2213,7 @@
       await checkAdmin();
       useImage('tile-browse', 'IMG_1146.jpeg');
       loadListings();
-      route(); document.body.classList.remove('boot');
+      route(); document.body.classList.remove('boot'); loadPlace();
       if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
     })();
   </script>
