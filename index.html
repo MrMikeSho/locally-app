@@ -318,6 +318,15 @@
     .bstats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 4px 18px 16px; }
     .bstats3 div { padding: 14px 6px; text-align: center; background: var(--xcard); border: 1px solid var(--xline); border-radius: 18px; font-size: 15px; line-height: 1.3; color: #d5dde5; }
     .bstats3 b { display: block; margin-top: 6px; font-size: 30px; line-height: 1; color: #fff; }
+    .mstat { margin: 0 18px 16px; padding: 14px 14px 10px; background: var(--xcard); border: 1px solid var(--xline); border-radius: 18px; color: #d5dde5; }
+    .mstat h3 { margin: 0 0 2px; font-size: 17px; color: #fff; }
+    .mstat .msub { font-size: 12.5px; color: #8fa0ae; margin-bottom: 8px; }
+    .mstat table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .mstat th { text-align: right; font-weight: 600; font-size: 12.5px; color: #8fa0ae; padding: 6px 4px; }
+    .mstat td { text-align: right; padding: 8px 4px; border-top: 1px solid var(--xline); font-variant-numeric: tabular-nums; }
+    .mstat th:first-child, .mstat td:first-child { text-align: left; }
+    .mstat td.mp { color: #4ade80; font-weight: 700; }
+    .mstat tr.mt td { font-weight: 700; color: #fff; border-top: 2px solid var(--xline); }
     .xtabs { display: flex; margin: 0 18px 14px; padding: 4px; border-radius: 999px; background: var(--xcard); border: 1px solid var(--xline); }
     .xtabs button { flex: 1; padding: 12px 0; border-radius: 999px; color: #c9d2db; font-size: 16px; font-weight: 500; }
     .xtabs button.on { background: #2b8fd6; color: #fff; }
@@ -1913,6 +1922,32 @@
         try { rtChan = sb.channel('broker-live').on('postgres_changes', { event: '*', schema: 'public', table: 'transactions' }, () => brokerRefresh && brokerRefresh.cash()).subscribe(); } catch (e) { /* optional */ }
       }
     }
+    // Monthly summary on the Broker Panel: requests, accepted, paid and $ paid (grouped by the month the request was made)
+    function monthlyHtml(rr, vr, now) {
+      now = now || new Date();
+      const keys = [], row = {};
+      for (let i = 0; i < 6; i++) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); keys.push(k); row[k] = { label: d.toLocaleString('en', { month: 'short', year: 'numeric' }), req: 0, acc: 0, paid: 0, rev: 0 }; }
+      const keyOf = (t) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+      (rr || []).forEach(r => { const m = row[keyOf(r.created_at)]; if (!m) return; m.req++; const paid = r.payment_status === 'paid'; if (paid || r.request_status === 'accepted') m.acc++; if (paid) { m.paid++; m.rev += Number(r.fee_amount) || 0; } });
+      (vr || []).forEach(r => { const m = row[keyOf(r.created_at)]; if (!m) return; m.req++; if (String(r.status).toLowerCase() === 'approved') m.acc++; });
+      const tot = keys.reduce((a, k) => ({ req: a.req + row[k].req, acc: a.acc + row[k].acc, paid: a.paid + row[k].paid, rev: a.rev + row[k].rev }), { req: 0, acc: 0, paid: 0, rev: 0 });
+      const f = n => '$' + n.toFixed(2).replace(/\.00$/, '');
+      return `<div class="mstat"><h3>Monthly numbers</h3><div class="msub">Last 6 months, by the month the request was made</div>
+        <table><tr><th>Month</th><th>Requests</th><th>Accepted</th><th>Paid</th><th>Paid $</th></tr>
+        ${keys.map(k => { const m = row[k]; return `<tr><td>${esc(m.label)}</td><td>${m.req}</td><td>${m.acc}</td><td>${m.paid}</td><td class="mp">${f(m.rev)}</td></tr>`; }).join('')}
+        <tr class="mt"><td>Total</td><td>${tot.req}</td><td>${tot.acc}</td><td>${tot.paid}</td><td class="mp">${f(tot.rev)}</td></tr></table></div>`;
+    }
+    async function drawMonthly() {
+      const box = $('xb-monthly'); if (!box) return;
+      try {
+        const since = new Date(); since.setMonth(since.getMonth() - 5, 1); since.setHours(0, 0, 0, 0);
+        const [a, b] = await Promise.all([
+          sb.from('renter_requests').select('created_at,request_status,payment_status,fee_amount').gte('created_at', since.toISOString()).limit(2000),
+          sb.from('viewing_requests').select('created_at,status').gte('created_at', since.toISOString()).limit(2000)]);
+        if (a.error && b.error) return;
+        box.innerHTML = monthlyHtml(a.data, b.data);
+      } catch (e) { /* optional: panel still works without it */ }
+    }
     function renderBroker() {
       const body = $('broker-body');
       if (!isAdmin && !isViewer) { body.innerHTML = '<div class="empty">This area is for admins only.</div>'; return; }
@@ -1922,6 +1957,7 @@
       body.innerHTML = `<div class="searchbar"><label class="search"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="xb-q" type="search" placeholder="Search Mutare Rentals..." /></label><button class="filter-btn" id="xb-reset" aria-label="Reset filters"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
         <div id="xb-chips"></div>
         <div class="bstats3"><div>Active<br>Listings:<b>${cnt('Available')}</b></div><div>Pending<br>Reviews:<b id="xb-pend">${cnt('Pending')}</b></div><div>Total<br>Views:<b>${(() => { const v = listings.reduce((a, l) => a + (Number(l.views) || 0), 0); return v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v; })()}</b></div></div>
+        <div id="xb-monthly"></div>
         <div class="xtabs" id="xb-tabs"><button class="on" data-t="Available">Active</button><button data-t="Pending">Pending</button><button data-t="Rented">Rented</button></div>
         <div id="xb-list"></div>
         <div class="navcards" style="padding-top:0">
@@ -1936,6 +1972,7 @@
         <button class="navcard simple" id="b-cash"><div class="tile">${gridIcon}</div><div class="t"><h3>Cash Flow</h3></div></button>
         <div id="b-cash-out"></div>
         <a class="navcard" href="${PRIVACY_URL}" target="_blank" rel="noopener"><div class="tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4fb4de" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.700l1-1"/></svg></div><div class="t"><h3>Privacy Policy</h3><p style="word-break:break-all">${esc(PRIVACY_URL)}</p></div></a></div>`;
+      drawMonthly();
       $('b-land').onclick = () => toggleRecords('landlord_submissions', 'b-land-out', r =>
         `<div class="rec"><b>${esc(r.property_title || 'Untitled property')}</b><br>${esc(r.address || '')} ${esc(r.city || '')} ${esc(r.state || '')}<br>
           ${r.monthly_rent != null ? money(r.monthly_rent) + '/mo • ' : ''}${esc(r.bedrooms ?? '-')} bd • ${esc(r.bathrooms ?? '-')} ba<br>
